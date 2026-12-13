@@ -1,7 +1,8 @@
 import { buildPushPayload, type PushMessage, type PushSubscription as WebPushSubscription, type VapidKeys } from '@block65/webcrypto-web-push'
 import { calculateTaxEstimate, TaxEstimateError, type TaxEstimateResult } from './tax'
+import { sendFcmToUser, type FcmEnv } from '../../shared/fcm'
 
-interface Env {
+interface Env extends FcmEnv {
   DB: D1Database
   VAPID_PUBLIC_KEY: string
   VAPID_SUBJECT: string
@@ -105,7 +106,6 @@ async function processUser(env: Env, userId: string, yearMonth: string, monthNum
     'SELECT id, endpoint, p256dh, auth FROM push_subscriptions WHERE user_id = ?'
   ).bind(userId).all<SubscriptionRow>()
   const subs = subsResult.results ?? []
-  if (subs.length === 0) return  // 방어적 — 호출부 조회 이후 그 사이 구독 해지됐을 수 있음
 
   for (const sub of subs) {
     const { expired } = await sendPush(env, sub, { data: JSON.stringify({ title, body, url: targetUrl }), options: { ttl: 60 * 60 * 24 } })
@@ -113,6 +113,7 @@ async function processUser(env: Env, userId: string, yearMonth: string, monthNum
       await env.DB.prepare('DELETE FROM push_subscriptions WHERE id = ?').bind(sub.id).run()
     }
   }
+  await sendFcmToUser(env, userId, { title, body, url: targetUrl })
 
   await logNotified(env, userId, yearMonth, sentAt, title, body, targetUrl)
 }
@@ -130,7 +131,7 @@ async function handleScheduled(env: Env, scheduledTime: number): Promise<void> {
   const yearMonth = prevMonth(currentMonth)
   const monthNum  = Number(yearMonth.slice(5, 7))
 
-  const usersResult = await env.DB.prepare('SELECT DISTINCT user_id FROM push_subscriptions').all<{ user_id: string }>()
+  const usersResult = await env.DB.prepare('SELECT user_id FROM push_subscriptions UNION SELECT user_id FROM fcm_tokens').all<{ user_id: string }>()
   const userIds = (usersResult.results ?? []).map((r) => r.user_id)
   if (userIds.length === 0) return
 

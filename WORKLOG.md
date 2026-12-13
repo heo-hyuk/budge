@@ -15,6 +15,21 @@
 - 안드로이드: 상태바용 단색 알림 아이콘 `ic_stat_notify`, manifest 기본 아이콘/색 메타데이터
 - 사용자 준비물: Firebase `google-services.json`(→ `android/app/`), 서비스계정 키 → 워커 시크릿
 
+### 완료
+- [x] `fcm_tokens` 마이그레이션(034) + schema.sql, `fcm-register`/`fcm-unregister` API, 탈퇴 시 삭제
+- [x] `workers/shared/fcm.ts`(JWT RS256 → OAuth → FCM v1, UNREGISTERED 토큰 정리, 시크릿 없으면 skip),
+      두 크론 워커에 연결 (월간 세금 리포트 대상 = push_subscriptions ∪ fcm_tokens), 워커 tsc 통과
+- [x] 앱: `src/lib/nativePush.ts`, push.ts 네이티브 분기(`isPushEnabled`), 알림 탭 → url 이동,
+      로그아웃/탈퇴 시 토큰 해제, 마이페이지 알림 설정 앱에서도 노출
+- [x] 상태바 단색 아이콘 `ic_stat_notify` + manifest 기본 아이콘/색, .aab 빌드 통과
+
+### 미완료 (사용자 작업 필요)
+- [ ] 원격 D1에 034 적용 — wrangler가 다른 계정(asdf1378kk)으로 로그인돼 있어 못 함 →
+      `npx wrangler login`(db848552) 후 `npx wrangler d1 execute budget-db --remote --file=migrations/034_add_fcm_tokens.sql`
+- [ ] Firebase `google-services.json` → `android/app/` 후 .aab 재빌드
+- [ ] 워커 시크릿 `FCM_PROJECT_ID`/`FCM_CLIENT_EMAIL`/`FCM_PRIVATE_KEY` 등록 + 두 워커 재배포
+- [ ] 실기기 알림 수신 확인
+
 ---
 
 ## 2026-12-13 (155차) — 앱 출시 전 무료 부가기능 1차

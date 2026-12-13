@@ -11,6 +11,10 @@ const config: CapacitorConfig = {
     hostname: 'localhost',
   },
   plugins: {
+    PushNotifications: {
+      // 앱이 켜져 있을 때도 시스템 알림으로 표시
+      presentationOptions: ['badge', 'sound', 'alert'],
+    },
     CapacitorUpdater: {
       // 업데이트 확인/적용은 src/lib/native.ts에서 직접 수행 (자체 호스팅, Capgo 클라우드 미사용)
       autoUpdate: false,

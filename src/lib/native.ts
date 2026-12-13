@@ -149,6 +149,7 @@ export async function initNative(): Promise<void> {
   sessionToken = (await Preferences.get({ key: TOKEN_KEY })).value
   patchFetch()
   void setupBackButton()
+  void import('./nativePush').then((m) => m.setupNativePushTap())
 
   // 이 호출이 일정 시간 내 없으면 플러그인이 새 번들을 실패로 보고 이전 번들로 롤백함
   const { CapacitorUpdater } = await import('@capgo/capacitor-updater')

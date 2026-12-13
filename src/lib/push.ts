@@ -1,9 +1,11 @@
 import { subscribePush, unsubscribePush } from './api'
 import { VAPID_PUBLIC_KEY } from './pushConfig'
 import { isNative } from './native'
+import { disableNativePush, enableNativePush, isNativePushEnabled } from './nativePush'
 
 export function isPushSupported(): boolean {
-  return !isNative && 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window
+  if (isNative) return true
+  return 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window
 }
 
 // PushManager.subscribe가 요구하는 Uint8Array 형태로 base64url 공개키를 변환
@@ -28,13 +30,20 @@ function subscriptionToPayload(sub: PushSubscription) {
 
 /** 현재 브라우저에 활성 구독이 있으면 반환 (권한 요청 없이 조회만) */
 export async function getCurrentSubscription(): Promise<PushSubscription | null> {
-  if (!isPushSupported()) return null
+  if (isNative || !isPushSupported()) return null
   const registration = await navigator.serviceWorker.ready
   return registration.pushManager.getSubscription()
 }
 
+/** 현재 기기에서 알림이 켜져 있는지 (웹=구독 존재, 앱=FCM 토큰 등록됨) */
+export async function isPushEnabled(): Promise<boolean> {
+  if (isNative) return isNativePushEnabled()
+  return !!(await getCurrentSubscription())
+}
+
 /** 알림 권한 요청 → 구독 생성 → 서버 저장까지 한 번에 진행 */
 export async function enablePush(): Promise<void> {
+  if (isNative) return enableNativePush()
   if (!isPushSupported()) throw new Error('이 브라우저는 푸시 알림을 지원하지 않습니다')
 
   const permission = await Notification.requestPermission()
@@ -54,6 +63,7 @@ export async function enablePush(): Promise<void> {
 
 /** 구독 해제 + 서버에서 삭제 */
 export async function disablePush(): Promise<void> {
+  if (isNative) return disableNativePush()
   const subscription = await getCurrentSubscription()
   if (!subscription) return
   const endpoint = subscription.endpoint

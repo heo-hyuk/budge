@@ -58,5 +58,19 @@ WebView 디버깅: PC 크롬 `chrome://inspect`.
 - `src/lib/native.ts` — 앱 감지, `/api` fetch를 절대 URL + Bearer로 변환, 토큰 저장(Preferences), OTA, 뒤로가기
 - `functions/api/_middleware.ts` — `https://localhost`(앱 origin) CORS 허용, Bearer/쿠키 둘 다 인증
 - 로그인 응답 토큰은 `X-App-Client: android` 요청에만 포함 (웹은 HttpOnly 쿠키 유지)
-- 앱에선 서비스워커·설치 안내·웹 푸시 비활성 (푸시는 추후 FCM으로 추가 예정)
+- 앱에선 서비스워커·설치 안내·웹 푸시 비활성 — 앱 알림은 FCM (`src/lib/nativePush.ts`, `fcm_tokens`, `workers/shared/fcm.ts`)
 - 앱 전용: 엑셀은 공유 시트로 내보내기, 앱 잠금(마이페이지), 스토어 업데이트 배너, 거래 15건 후 리뷰 요청 1회
+
+## 푸시 알림 (FCM) 설정
+
+1. Firebase 콘솔 → 프로젝트의 Android 앱(`com.tungjang.app`) → `google-services.json` 을 `android/app/` 에 두고 재빌드
+   (gitignore 대상 아님 — 비밀 정보가 아니라 커밋해도 됨)
+2. 서비스계정 키(JSON) 값으로 워커 시크릿 등록 (두 워커 각각):
+   ```bash
+   cd workers/card-settlement-notifier   # monthly-tax-reporter 도 동일
+   npx wrangler secret put FCM_PROJECT_ID     # project_id
+   npx wrangler secret put FCM_CLIENT_EMAIL   # client_email
+   npx wrangler secret put FCM_PRIVATE_KEY    # private_key (-----BEGIN ... 전체)
+   npx wrangler deploy
+   ```
+3. Play Console 데이터 보안: "기기 또는 기타 ID"(FCM 토큰, 알림 발송 목적, 사용자가 끌 수 있음) 신고

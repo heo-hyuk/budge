@@ -289,7 +289,7 @@ function MyPage({ onClose }: Props) {
         </Card>
 
         {/* 카드 정산 알림 */}
-        {!isNative && <NotificationSettings />}
+        <NotificationSettings />
 
         {/* 앱 잠금 (앱 전용) */}
         {isNative && <AppLockSettings />}

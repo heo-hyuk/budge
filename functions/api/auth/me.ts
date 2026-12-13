@@ -99,6 +99,7 @@ export const onRequestDelete: PagesFunction<Env> = async ({ request, env }) => {
     env.DB.prepare('DELETE FROM notes WHERE user_id = ?').bind(userId),
     env.DB.prepare('DELETE FROM quick_templates WHERE user_id = ?').bind(userId),
     env.DB.prepare('DELETE FROM push_subscriptions WHERE user_id = ?').bind(userId),
+    env.DB.prepare('DELETE FROM fcm_tokens WHERE user_id = ?').bind(userId),
     env.DB.prepare('DELETE FROM notification_log WHERE user_id = ?').bind(userId),
     env.DB.prepare('DELETE FROM categories WHERE user_id = ?').bind(userId),
     env.DB.prepare('DELETE FROM note_categories WHERE user_id = ?').bind(userId),

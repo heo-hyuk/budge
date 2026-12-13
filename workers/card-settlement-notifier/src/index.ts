@@ -1,7 +1,8 @@
 import { buildPushPayload, type PushMessage, type PushSubscription as WebPushSubscription, type VapidKeys } from '@block65/webcrypto-web-push'
 import { daysInMonth, getCardBillingPeriod, shiftDateStr, toKstDateStr } from './billing'
+import { sendFcmToUser, type FcmEnv } from '../../shared/fcm'
 
-interface Env {
+interface Env extends FcmEnv {
   DB: D1Database
   VAPID_PUBLIC_KEY: string
   VAPID_SUBJECT: string
@@ -135,6 +136,7 @@ async function processUser(
       await env.DB.prepare('DELETE FROM push_subscriptions WHERE id = ?').bind(sub.id).run()
     }
   }
+  await sendFcmToUser(env, userId, { title, body, url: targetUrl })
 
   // 구독이 하나도 없어도, "어제 마감"이라는 사실 자체는 다시 재평가할 필요 없는 과거
   // 이벤트이므로 카드별로 기록해 나중에 구독해도 지난 마감이 소급 발송되지 않게 함

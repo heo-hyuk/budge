@@ -8,6 +8,7 @@ import { resetNoteCategories } from '../lib/noteCategories'
 import { resetPaymentMethods } from '../lib/paymentMethods'
 import { resetSettings } from '../lib/settings'
 import { clearSessionToken, saveSessionToken } from '../lib/native'
+import { disableNativePush } from '../lib/nativePush'
 
 interface User {
   id: string
@@ -97,6 +98,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }
 
   async function logout() {
+    await disableNativePush()
     await fetch('/api/auth/logout', { method: 'POST' })
     resetLocalCaches()
   }
@@ -110,6 +112,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     })
     const body = (await res.json()) as { ok?: boolean; error?: string }
     if (!res.ok || !body.ok) throw new Error(body.error ?? '계정을 삭제하지 못했습니다')
+    await disableNativePush()
     resetLocalCaches()
   }
 

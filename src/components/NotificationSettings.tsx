@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import Card from './ui/Card'
 import { useToast } from '../contexts/ToastContext'
-import { disablePush, enablePush, getCurrentSubscription, isPushSupported } from '../lib/push'
+import { disablePush, enablePush, isPushEnabled, isPushSupported } from '../lib/push'
 
 function NotificationSettings() {
   const { showToast } = useToast()
@@ -16,8 +16,8 @@ function NotificationSettings() {
       setLoading(false)
       return
     }
-    getCurrentSubscription()
-      .then((sub) => setSubscribed(!!sub))
+    isPushEnabled()
+      .then(setSubscribed)
       .finally(() => setLoading(false))
   }, [])
 

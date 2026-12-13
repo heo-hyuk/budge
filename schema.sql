@@ -205,6 +205,15 @@ CREATE TABLE IF NOT EXISTS push_subscriptions (
 
 CREATE INDEX IF NOT EXISTS idx_push_subscriptions_user ON push_subscriptions(user_id);
 
+CREATE TABLE IF NOT EXISTS fcm_tokens (
+  id TEXT PRIMARY KEY,
+  user_id TEXT NOT NULL,
+  token TEXT NOT NULL UNIQUE,
+  created_at TEXT NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_fcm_tokens_user ON fcm_tokens(user_id);
+
 CREATE TABLE IF NOT EXISTS notification_log (
   id TEXT PRIMARY KEY,
   user_id TEXT NOT NULL,
