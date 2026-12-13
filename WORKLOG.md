@@ -1,5 +1,33 @@
 # WORKLOG
 
+## 2026-12-13 (154차) — 안드로이드 앱(Capacitor) + OTA 자동 업데이트
+
+사용자 요청: 구글 플레이스토어 우선 출시. TWA 대신 Capacitor로, 운영은 최대한
+간단하게(`git push` 한 번으로 웹+앱 화면 갱신). 패키지명 `com.tungjang.app`.
+푸시 알림(FCM)은 1차 출시 제외.
+
+### 작업 계획
+**서버 (`functions/`)**
+- `lib/auth.ts` — `getSessionId(request)`: `Authorization: Bearer` 우선, 없으면 쿠키
+- `_middleware.ts` — 앱 origin(`https://localhost`) CORS 허용 + Bearer 인증
+- `auth/login|register|admin-login` — 앱 요청(`X-App-Client`)이면 응답에 token 포함
+- `auth/me|logout|password` — `getSessionId` 사용
+- 노트 이미지(`<img>`)는 헤더를 못 붙여 `?token=` 쿼리 허용 (GET 이미지 한정)
+
+**프론트 (`src/`)**
+- `lib/native.ts` — 네이티브 감지, fetch 래핑(`/api` → 절대 URL + Bearer), 토큰 저장(Preferences),
+  OTA 업데이트 확인, 안드로이드 뒤로가기
+- `AuthContext.tsx` — 로그인/가입 응답 token 저장, 로그아웃 시 삭제
+- 서비스워커 등록·설치 프롬프트·웹 푸시 설정 UI는 앱에서 비활성
+
+**앱/배포**
+- Capacitor 설치, `capacitor.config.ts`, `android/` 생성 (appId `com.tungjang.app`)
+- OTA: `@capgo/capacitor-updater` 수동 모드(자체 호스팅) — 빌드 시
+  `dist/app-update/latest.json` + 번들 zip 생성 → Cloudflare Pages에 같이 배포
+- 업로드 키스토어 생성(레포 밖 보관), `.aab` 빌드 방법 문서화 (`ANDROID.md`)
+
+---
+
 ## 2026-11-14 (153차) — 홈 화면 인라인 수정에도 포인트 사용 기능 이식
 
 사용자 요청: "지출입력 수정하려고 하니까 카드혜택 부분에 카드결제금액에서만
