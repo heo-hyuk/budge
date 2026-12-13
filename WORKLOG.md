@@ -34,7 +34,7 @@
 - [x] OTA: `scripts/make-ota-bundle.mjs`(fflate) — build 시 `dist/app-update/{latest.json, bundle-<ver>.zip}`,
       버전은 vite define `__APP_VERSION__` + `app-version.json`, `ota.config.json`의 `minNativeBuild`로 호환성 제어
 - [x] Capacitor 9 + `android/` 생성, 런처 아이콘·스플래시 교체(흰 배경 + 텅 로고), 릴리스 서명 설정
-- [x] 업로드 키스토어 생성 `%USERPROFILE%\.android-keys	ungjang-upload.jks` (비번: gitignore된 `android/keystore.properties`)
+- [x] 업로드 키스토어 생성 `%USERPROFILE%\.android-keys\tungjang-upload.jks` (비번: gitignore된 `android/keystore.properties`)
 - [x] `ANDROID.md` — 빌드/업데이트 규칙/Play Console 체크리스트
 - [x] tsc + vite build + oxlint 통과
 
