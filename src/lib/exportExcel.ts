@@ -1,4 +1,5 @@
 import * as XLSX from 'xlsx'
+import { isNative, shareFile } from './native'
 import { getCardBillingPeriod } from './billing'
 import { getCategories } from './categories'
 import type { Card, MonthlySettlement, Transaction } from '../types'
@@ -282,11 +283,11 @@ function buildCardBillingSheet(
 
 // ── 메인 내보내기 함수 ──────────────────────────────────
 
-export function exportTransactionsToExcel(
+export async function exportTransactionsToExcel(
   data: ExportData,
   settlements: MonthlySettlement[] = [],
   basis: 'billing' | 'transaction' = 'transaction',
-): void {
+): Promise<void> {
   const { transactions: txs, cards, start_date, end_date } = data
 
   const wb = XLSX.utils.book_new()
@@ -318,5 +319,10 @@ export function exportTransactionsToExcel(
     filename = `텅~ 장_전체_${todayYMD()}.xlsx`
   }
 
+  if (isNative) {
+    // 앱 WebView는 브라우저식 다운로드가 안 돼서 캐시에 저장 후 공유 시트로 넘김
+    await shareFile(filename, XLSX.write(wb, { type: 'base64', bookType: 'xlsx' }) as string)
+    return
+  }
   XLSX.writeFile(wb, filename)
 }

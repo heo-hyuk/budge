@@ -62,6 +62,56 @@ interface LatestBundle {
   version: string
   url: string
   minNativeBuild: number
+  latestNativeBuild?: number
+}
+
+export const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.tungjang.app'
+
+/** 'required' = 이 앱 버전은 새 화면을 못 받음(스토어 업데이트 필수), 'optional' = 새 버전 있음 */
+export type NativeUpdateState = 'required' | 'optional'
+export const NATIVE_UPDATE_EVENT = 'native-update-available'
+
+// 배너가 마운트되기 전에 확인이 끝날 수 있어 마지막 상태를 보관
+let pendingNativeUpdate: NativeUpdateState | null = null
+export function getPendingNativeUpdate(): NativeUpdateState | null {
+  return pendingNativeUpdate
+}
+
+function announceNativeUpdate(state: NativeUpdateState) {
+  pendingNativeUpdate = state
+  window.dispatchEvent(new CustomEvent<NativeUpdateState>(NATIVE_UPDATE_EVENT, { detail: state }))
+}
+
+/** 파일을 앱 캐시에 저장하고 안드로이드 공유 시트를 띄움 (data는 base64) */
+export async function shareFile(filename: string, base64: string): Promise<void> {
+  const { Filesystem, Directory } = await import('@capacitor/filesystem')
+  const { Share } = await import('@capacitor/share')
+  const { uri } = await Filesystem.writeFile({ path: filename, data: base64, directory: Directory.Cache })
+  await Share.share({ title: filename, files: [uri] })
+}
+
+const REVIEW_COUNT_KEY = 'budget:review-tx-count'
+const REVIEW_DONE_KEY  = 'budget:review-requested'
+const REVIEW_THRESHOLD = 15
+
+/**
+ * 거래를 어느 정도 쌓아 앱을 실제로 쓰는 사용자에게만 1회 스토어 리뷰 요청
+ * (구글이 노출 빈도를 자체 제한하므로 호출해도 안 뜰 수 있음 — 그래서 1회만 시도)
+ */
+export function noteTransactionCreated(): void {
+  if (!isNative) return
+  try {
+    if (localStorage.getItem(REVIEW_DONE_KEY)) return
+    const count = Number(localStorage.getItem(REVIEW_COUNT_KEY) ?? '0') + 1
+    localStorage.setItem(REVIEW_COUNT_KEY, String(count))
+    if (count < REVIEW_THRESHOLD) return
+    localStorage.setItem(REVIEW_DONE_KEY, '1')
+  } catch {
+    return
+  }
+  void import('@capgo/capacitor-in-app-review')
+    .then(({ CapgoInAppReview }) => CapgoInAppReview.requestReview())
+    .catch(() => {})
 }
 
 /**
@@ -76,10 +126,14 @@ async function checkForUpdate() {
     const res = await fetch(`${API_ORIGIN}/app-update/latest.json?t=${Date.now()}`, { cache: 'no-store' })
     if (!res.ok) return
     const latest = (await res.json()) as LatestBundle
-    if (latest.version === __APP_VERSION__) return
+    const build = Number((await App.getInfo()).build)
 
-    const info = await App.getInfo()
-    if (Number(info.build) < latest.minNativeBuild) return
+    if (build < latest.minNativeBuild) {
+      announceNativeUpdate('required')
+      return
+    }
+    if (latest.latestNativeBuild && build < latest.latestNativeBuild) announceNativeUpdate('optional')
+    if (latest.version === __APP_VERSION__) return
 
     const bundle = await CapacitorUpdater.download({ url: latest.url, version: latest.version })
     await CapacitorUpdater.next({ id: bundle.id })

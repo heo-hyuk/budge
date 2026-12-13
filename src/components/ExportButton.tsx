@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { useToast } from '../contexts/ToastContext'
 import { fetchExportData, fetchMonthlySettlement } from '../lib/api'
 import { exportTransactionsToExcel } from '../lib/exportExcel'
+import { isNative } from '../lib/native'
 import { getMonthlyBasis } from '../lib/settings'
 import type { MonthlySettlement } from '../types'
 
@@ -87,9 +88,9 @@ export default function ExportButton({ defaultPreset = 'this_month', year, month
         // 정산표 시트만 생략하고 나머지 내보내기는 정상 진행
       }
 
-      exportTransactionsToExcel(data, settlements, basis)
+      await exportTransactionsToExcel(data, settlements, basis)
       setOpen(false)
-      showToast('엑셀 파일을 다운로드했습니다')
+      showToast(isNative ? '엑셀 파일을 만들었습니다' : '엑셀 파일을 다운로드했습니다')
     } catch (e) {
       setError(e instanceof Error ? e.message : '내보내기 실패')
     } finally {

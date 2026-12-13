@@ -9,7 +9,7 @@
 | 바뀐 것 | 할 일 |
 |---|---|
 | 화면(React `src/`), 서버(`functions/`) | **`git push`만** — CI가 웹 배포 + `app-update/latest.json`·번들 zip 업로드 |
-| 네이티브(Capacitor 플러그인 추가/업데이트, 권한, 아이콘, `capacitor.config.ts`) | 아래 "스토어 업로드" 절차 + `versionCode` 올리기 + `ota.config.json`의 `minNativeBuild`를 새 `versionCode`로 |
+| 네이티브(Capacitor 플러그인 추가/업데이트, 권한, 아이콘, `capacitor.config.ts`) | 아래 "스토어 업로드" 절차 + `versionCode` 올리기 → 스토어 반영 후 `ota.config.json`의 `latestNativeBuild`를 새 `versionCode`로(구버전에 "새 버전" 배너), 새 화면이 새 네이티브 기능을 쓰면 `minNativeBuild`도 올림(구버전은 "업데이트 필수" 배너) |
 
 > `minNativeBuild`를 올리면 그보다 낮은 버전의 앱은 새 화면 번들을 받지 않음 — 새 네이티브 기능을 쓰는
 > 화면이 구버전 앱에 내려가 깨지는 것을 막기 위함.
@@ -59,3 +59,4 @@ WebView 디버깅: PC 크롬 `chrome://inspect`.
 - `functions/api/_middleware.ts` — `https://localhost`(앱 origin) CORS 허용, Bearer/쿠키 둘 다 인증
 - 로그인 응답 토큰은 `X-App-Client: android` 요청에만 포함 (웹은 HttpOnly 쿠키 유지)
 - 앱에선 서비스워커·설치 안내·웹 푸시 비활성 (푸시는 추후 FCM으로 추가 예정)
+- 앱 전용: 엑셀은 공유 시트로 내보내기, 앱 잠금(마이페이지), 스토어 업데이트 배너, 거래 15건 후 리뷰 요청 1회

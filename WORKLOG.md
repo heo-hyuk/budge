@@ -15,6 +15,15 @@
 - 스토어 리뷰 요청: `@capacitor-community/in-app-review` — 거래 일정 횟수 등록 후 1회
 - android sync + .aab 재빌드, `versionCode` 1 유지(아직 미출시)
 
+### 완료 (1차)
+- [x] 엑셀 내보내기: 앱이면 `XLSX.write(base64)` → Filesystem(Cache) → Share 시트 (`native.shareFile`)
+- [x] 네이티브 업데이트 안내: `latest.json`에 `latestNativeBuild`, `AppUpdateBanner`(required=닫기 불가, optional=닫기 가능)
+- [x] 앱 잠금: `@capgo/capacitor-native-biometric`, `AppLock`(시작 시 + 백그라운드 60초 이상 후 복귀 시 잠금,
+      인증 실패 탈출구=로그아웃), 마이페이지 `AppLockSettings`(켜기 전 1회 인증)
+- [x] 리뷰 요청: `@capgo/capacitor-in-app-review` — 거래 15건 등록 시 1회 (`noteTransactionCreated`)
+  - `@capacitor-community/in-app-review`는 AGP 9에서 빌드 실패(proguard-android.txt)라 교체
+- [x] tsc/oxlint/.aab·debug apk 빌드 통과 (실기기 미확인)
+
 ### 2차 (사용자 콘솔 설정 필요 — 대기)
 - Firebase: FCM 푸시 + Crashlytics (`google-services.json`, 서비스계정 키)
 - 카카오/구글 로그인 (카카오 디벨로퍼스 앱 키, Google OAuth 클라이언트)

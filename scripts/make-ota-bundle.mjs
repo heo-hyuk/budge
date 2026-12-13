@@ -9,7 +9,7 @@ const OUT_DIR = join(DIST, 'app-update')
 const API_ORIGIN = 'https://budget-3wb.pages.dev'
 
 const { version } = JSON.parse(readFileSync(join(DIST, 'app-version.json'), 'utf8'))
-const { minNativeBuild } = JSON.parse(readFileSync('ota.config.json', 'utf8'))
+const { minNativeBuild, latestNativeBuild } = JSON.parse(readFileSync('ota.config.json', 'utf8'))
 
 // 앱에서는 서비스워커를 쓰지 않고, 웹 전용 파일(sitemap 등)은 번들 크기만 늘려 제외
 const EXCLUDE = [/^app-update\//, /^sw\.js/, /^workbox-/, /^registerSW\.js$/, /^sitemap\.xml$/, /^robots\.txt$/, /^_headers$/, /^_redirects$/]
@@ -31,6 +31,6 @@ const zipName = `bundle-${version}.zip`
 writeFileSync(join(OUT_DIR, zipName), zipSync(files, { level: 9 }))
 writeFileSync(
   join(OUT_DIR, 'latest.json'),
-  JSON.stringify({ version, url: `${API_ORIGIN}/app-update/${zipName}`, minNativeBuild }, null, 2),
+  JSON.stringify({ version, url: `${API_ORIGIN}/app-update/${zipName}`, minNativeBuild, latestNativeBuild }, null, 2),
 )
 console.log(`[ota] ${zipName} (${Object.keys(files).length} files), minNativeBuild=${minNativeBuild}`)

@@ -4,6 +4,8 @@ import './index.css'
 import App from './App.tsx'
 import ConfirmDialog from './components/ConfirmDialog.tsx'
 import InstallPrompt from './components/InstallPrompt.tsx'
+import AppLock from './components/AppLock.tsx'
+import AppUpdateBanner from './components/AppUpdateBanner.tsx'
 import Toast from './components/Toast.tsx'
 import { AuthProvider } from './contexts/AuthContext.tsx'
 import { ConfirmProvider } from './contexts/ConfirmContext.tsx'
@@ -23,9 +25,11 @@ void initNative().finally(() => createRoot(document.getElementById('root')!).ren
         <ConfirmProvider>
           <AuthProvider>
             <App />
+            <AppLock />
           </AuthProvider>
           <Toast />
           <InstallPrompt />
+          <AppUpdateBanner />
           <ConfirmDialog />
         </ConfirmProvider>
       </ToastProvider>

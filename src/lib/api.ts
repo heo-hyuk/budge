@@ -1,5 +1,5 @@
 import type { AnnualSettlement, BenefitGroup, BenefitMatch, BoardPost, BoardPostType, Budget, BudgetStatus, Card, CardBenefit, DailySettlement, MonthlySettlement, NewBenefit, NewBenefitGroup, NewBoardPost, NewBudget, NewCard, NewNote, NewQuickTemplate, NewRecurring, NewTransaction, Note, NotificationLogEntry, QuickTemplate, RecentMerchant, RecurringTransaction, TaxEstimate, TaxType, Transaction, TransactionType, UpdateTransaction, UserTaxSettings, WeeklySettlement } from '../types'
-import { authedAssetUrl } from './native'
+import { authedAssetUrl, noteTransactionCreated } from './native'
 
 /** 서버가 4xx/5xx로 응답했을 때 던지는 에러 (서버가 준 메시지를 그대로 보존) */
 export class ApiError extends Error {
@@ -72,6 +72,7 @@ export async function fetchTransactions(params?: {
 
 export async function createTransaction(tx: NewTransaction): Promise<void> {
   await apiRequest('/api/transactions', jsonInit('POST', tx), '거래를 추가하지 못했습니다')
+  noteTransactionCreated()
 }
 
 export async function deleteTransaction(id: string): Promise<void> {
