@@ -1,5 +1,26 @@
 # WORKLOG
 
+## 2026-12-13 (155차) — 앱 출시 전 무료 부가기능 1차
+
+사용자 요청: "금액이 들어가는거 아니면 기능은 다 추가해도 좋을 거 같은데" — 네이티브 플러그인은
+나중에 넣으면 사용자 앱 업데이트가 필요하므로 1차 출시 앱에 미리 포함. 광고/결제/도메인 구입은 제외.
+
+### 작업 계획 (1차 — 외부 콘솔 설정 불필요)
+- 엑셀 내보내기: 앱에서는 `XLSX.writeFile` 다운로드 불가 → `@capacitor/filesystem` 캐시 저장 +
+  `@capacitor/share` 공유 시트 (`src/lib/exportExcel.ts`, `src/lib/native.ts`)
+- 네이티브 업데이트 안내: `latest.json`에 `latestNativeBuild` 추가, 앱 build가 낮으면 Play 스토어 이동 배너
+  (`ota.config.json`, `scripts/make-ota-bundle.mjs`, 신규 `src/components/AppUpdateBanner.tsx`)
+- 앱 잠금: `@capgo/capacitor-native-biometric` — 지문/얼굴(+기기 PIN) 잠금, 마이페이지 토글,
+  앱 복귀 시 재잠금 (신규 `src/components/AppLock.tsx`, `src/lib/appLock.ts`, `MyPage.tsx`)
+- 스토어 리뷰 요청: `@capacitor-community/in-app-review` — 거래 일정 횟수 등록 후 1회
+- android sync + .aab 재빌드, `versionCode` 1 유지(아직 미출시)
+
+### 2차 (사용자 콘솔 설정 필요 — 대기)
+- Firebase: FCM 푸시 + Crashlytics (`google-services.json`, 서비스계정 키)
+- 카카오/구글 로그인 (카카오 디벨로퍼스 앱 키, Google OAuth 클라이언트)
+
+---
+
 ## 2026-12-13 (154차) — 안드로이드 앱(Capacitor) + OTA 자동 업데이트
 
 사용자 요청: 구글 플레이스토어 우선 출시. TWA 대신 Capacitor로, 운영은 최대한
