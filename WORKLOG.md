@@ -1,5 +1,25 @@
 # WORKLOG
 
+## ▶ 다음 세션 이어서 할 일 (2026-12-13 기록)
+
+안드로이드 앱(Capacitor) 출시 준비 중 — 154~156차 참고, 상세 절차는 `ANDROID.md`.
+
+1. **Firebase 설정 (사용자)** — 프로젝트 생성 → Android 앱 `com.tungjang.app` 추가
+   (SHA-1 업로드 키 `62:3B:B4:63:6C:0D:3E:8D:61:9E:33:E1:DB:D3:63:21:08:0C:2E:D1`)
+   - `google-services.json` → `android/app/`
+   - 서비스계정 비공개 키(JSON) → PC에 저장 후 경로만 전달 (채팅에 붙여넣기 X)
+2. **Claude** — 키 경로 받으면 두 워커(`card-settlement-notifier`, `monthly-tax-reporter`)에
+   `FCM_PROJECT_ID`/`FCM_CLIENT_EMAIL`/`FCM_PRIVATE_KEY` 시크릿 등록 + 재배포,
+   `npm run android:sync` → `cd android && ./gradlew bundleRelease` (JAVA_HOME=Android Studio jbr)
+3. **실기기 테스트** — USB 디버깅 연결 후 로그인/OTA/엑셀 공유/앱 잠금/푸시 확인 (아직 한 번도 안 함)
+4. **Play Console** — 개인 계정이면 비공개 테스트 12명×14일, 데이터 보안(이메일·이름·금융기록·기기ID),
+   계정 삭제 URL, 금융 기능 신고, 스토어 그래픽 1024×500. 첫 업로드 후 앱 서명 키 SHA-1을 Firebase에 추가
+
+결정 사항: 이메일 로그인만(소셜 로그인 X), Crashlytics X, 광고/결제 X, 도메인은 `budget-3wb.pages.dev` 유지.
+현재 상태: 서버·DB·워커 배포 완료, 앱 코드 완료, .aab 빌드 통과(서명됨), versionCode 1(미출시).
+
+---
+
 ## 2026-12-13 (156차) — 앱 푸시 알림 (FCM)
 
 사용자 요청: "푸시기능도 무료면 추가해줘" (FCM 무료). 개인정보 최소 수집 방침 — 저장하는 건 FCM 토큰뿐.
