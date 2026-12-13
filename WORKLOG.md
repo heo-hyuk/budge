@@ -1,5 +1,22 @@
 # WORKLOG
 
+## 2026-12-13 (156차) — 앱 푸시 알림 (FCM)
+
+사용자 요청: "푸시기능도 무료면 추가해줘" (FCM 무료). 개인정보 최소 수집 방침 — 저장하는 건 FCM 토큰뿐.
+
+### 작업 계획
+- DB: `migrations/034_add_fcm_tokens.sql` + `schema.sql` — `fcm_tokens(id, user_id, token UNIQUE, created_at)`
+- API: `functions/api/push/fcm-register.ts`, `fcm-unregister.ts` / 회원 탈퇴 시 `fcm_tokens` 삭제 (`auth/me.ts`)
+- 워커 공용 `workers/shared/fcm.ts` — 서비스계정 JWT(RS256) → OAuth 토큰 → FCM HTTP v1 발송,
+  만료 토큰(UNREGISTERED) 정리, 시크릿 없으면 FCM 건너뜀
+- `card-settlement-notifier`, `monthly-tax-reporter` — 웹푸시 + FCM 같이 발송, 대상 사용자 조회에 fcm_tokens 포함
+- 앱: `@capacitor/push-notifications`, `src/lib/push.ts` 네이티브 분기(권한→등록→토큰 저장),
+  알림 탭 시 해당 화면 이동, 로그아웃 시 토큰 해제, 마이페이지 알림 설정 앱에서도 노출
+- 안드로이드: 상태바용 단색 알림 아이콘 `ic_stat_notify`, manifest 기본 아이콘/색 메타데이터
+- 사용자 준비물: Firebase `google-services.json`(→ `android/app/`), 서비스계정 키 → 워커 시크릿
+
+---
+
 ## 2026-12-13 (155차) — 앱 출시 전 무료 부가기능 1차
 
 사용자 요청: "금액이 들어가는거 아니면 기능은 다 추가해도 좋을 거 같은데" — 네이티브 플러그인은
