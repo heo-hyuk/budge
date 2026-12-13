@@ -1,5 +1,5 @@
 /// <reference types="@cloudflare/workers-types" />
-import { hashPassword, needsRehash, sessionCookie, verifyPassword } from '../../lib/auth'
+import { hashPassword, needsRehash, sessionCookie, verifyPassword, isAppClient } from '../../lib/auth'
 
 interface Env { DB: D1Database }
 
@@ -55,7 +55,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   ).bind(newSessionId, user.id, expiresAt, now).run()
 
   return json(
-    { ok: true, user: { id: user.id, email: user.email, name: user.name, nickname: user.nickname, created_at: user.created_at, is_admin: !!user.is_admin } },
+    { ok: true, user: { id: user.id, email: user.email, name: user.name, nickname: user.nickname, created_at: user.created_at, is_admin: !!user.is_admin }, ...(isAppClient(request) ? { token: newSessionId } : {}) },
     200,
     { 'Set-Cookie': sessionCookie(newSessionId, remember) }
   )

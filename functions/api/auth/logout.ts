@@ -1,5 +1,5 @@
 /// <reference types="@cloudflare/workers-types" />
-import { clearSessionCookie, parseCookie } from '../../lib/auth'
+import { clearSessionCookie, getSessionId } from '../../lib/auth'
 
 interface Env { DB: D1Database }
 
@@ -13,8 +13,7 @@ export const onRequestOptions: PagesFunction<Env> = async () =>
   new Response(null, { status: 204, headers: cors })
 
 export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
-  const cookie    = request.headers.get('Cookie') ?? ''
-  const sessionId = parseCookie(cookie, 'session')
+  const sessionId = getSessionId(request)
 
   if (sessionId) {
     await env.DB.prepare('DELETE FROM sessions WHERE id = ?').bind(sessionId).run()

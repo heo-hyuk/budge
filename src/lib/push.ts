@@ -1,8 +1,9 @@
 import { subscribePush, unsubscribePush } from './api'
 import { VAPID_PUBLIC_KEY } from './pushConfig'
+import { isNative } from './native'
 
 export function isPushSupported(): boolean {
-  return 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window
+  return !isNative && 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window
 }
 
 // PushManager.subscribe가 요구하는 Uint8Array 형태로 base64url 공개키를 변환

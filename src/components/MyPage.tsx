@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import NotificationSettings from './NotificationSettings'
+import { isNative } from '../lib/native'
 import Card from './ui/Card'
 import { useAuth } from '../contexts/AuthContext'
 import { useConfirm } from '../contexts/ConfirmContext'
@@ -287,7 +288,7 @@ function MyPage({ onClose }: Props) {
         </Card>
 
         {/* 카드 정산 알림 */}
-        <NotificationSettings />
+        {!isNative && <NotificationSettings />}
 
         {/* 비밀번호 변경 */}
         <Card>

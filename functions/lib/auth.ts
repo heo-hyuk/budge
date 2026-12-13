@@ -82,3 +82,18 @@ export function sessionCookie(token: string, persist = true): string {
 export function clearSessionCookie(): string {
   return 'session=; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=0'
 }
+
+/**
+ * 요청에서 세션 ID 추출 — 안드로이드 앱은 다른 origin(https://localhost)에서
+ * 요청해 쿠키를 못 쓰므로 `Authorization: Bearer` 를 우선 확인하고, 웹은 쿠키 사용
+ */
+export function getSessionId(request: Request): string | null {
+  const auth = request.headers.get('Authorization') ?? ''
+  if (auth.startsWith('Bearer ')) return auth.slice(7).trim() || null
+  return parseCookie(request.headers.get('Cookie') ?? '', 'session')
+}
+
+/** 앱 클라이언트 요청 여부 — 앱일 때만 응답 본문에 세션 토큰을 담아 줌(웹은 HttpOnly 쿠키 유지) */
+export function isAppClient(request: Request): boolean {
+  return request.headers.get('X-App-Client') === 'android'
+}

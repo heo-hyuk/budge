@@ -26,6 +26,24 @@
   `dist/app-update/latest.json` + 번들 zip 생성 → Cloudflare Pages에 같이 배포
 - 업로드 키스토어 생성(레포 밖 보관), `.aab` 빌드 방법 문서화 (`ANDROID.md`)
 
+### 완료
+- [x] 서버: `getSessionId`(Bearer 우선, 쿠키 폴백), 앱 origin CORS, 앱 요청에만 로그인 응답 token,
+      노트 이미지 `?token=` 허용 — `wrangler pages functions build` 통과
+- [x] 프론트: `src/lib/native.ts`(fetch 래핑·토큰·OTA·뒤로가기), AuthContext 토큰 저장/삭제,
+      서비스워커는 웹에서만 등록(`injectRegister: null` + main.tsx), 앱에서 설치안내·웹푸시 UI 숨김
+- [x] OTA: `scripts/make-ota-bundle.mjs`(fflate) — build 시 `dist/app-update/{latest.json, bundle-<ver>.zip}`,
+      버전은 vite define `__APP_VERSION__` + `app-version.json`, `ota.config.json`의 `minNativeBuild`로 호환성 제어
+- [x] Capacitor 9 + `android/` 생성, 런처 아이콘·스플래시 교체(흰 배경 + 텅 로고), 릴리스 서명 설정
+- [x] 업로드 키스토어 생성 `%USERPROFILE%\.android-keys	ungjang-upload.jks` (비번: gitignore된 `android/keystore.properties`)
+- [x] `ANDROID.md` — 빌드/업데이트 규칙/Play Console 체크리스트
+- [x] tsc + vite build + oxlint 통과
+
+### 미완료 / 다음 작업
+- [ ] Android Studio(SDK) 설치 후 `npm run android:sync` → `./gradlew bundleRelease`로 .aab 빌드 (SDK 없어 미실행)
+- [ ] 실기기에서 로그인/OTA 동작 확인
+- [ ] Play Console 등록(개인 계정이면 비공개 테스트 12명×14일), 스토어 그래픽 이미지 1024×500
+- [ ] 앱 푸시 알림(FCM) — 1차 출시 제외
+
 ---
 
 ## 2026-11-14 (153차) — 홈 화면 인라인 수정에도 포인트 사용 기능 이식

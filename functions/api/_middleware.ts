@@ -1,15 +1,35 @@
 /// <reference types="@cloudflare/workers-types" />
-import { parseCookie } from '../lib/auth'
+import { getSessionId } from '../lib/auth'
 
 interface Env { DB: D1Database }
 
-// 프론트엔드는 항상 same-origin으로만 요청하므로 CORS 헤더 자체가 불필요함
+// 안드로이드 앱(Capacitor)은 내장 화면이 https://localhost origin에서 떠서
+// API 호출이 cross-origin이 됨 — 이 origin만 허용 (웹은 same-origin이라 영향 없음)
+const APP_ORIGINS = new Set(['https://localhost'])
+
 const CORS = {
-  'Access-Control-Allow-Methods': 'GET, POST, PATCH, DELETE, OPTIONS',
-  'Access-Control-Allow-Headers': 'Content-Type',
+  'Access-Control-Allow-Methods': 'GET, POST, PUT, PATCH, DELETE, OPTIONS',
+  'Access-Control-Allow-Headers': 'Content-Type, Authorization, X-App-Client',
+  'Access-Control-Max-Age': '86400',
+}
+
+function corsHeaders(request: Request): Record<string, string> {
+  const origin = request.headers.get('Origin')
+  if (!origin || !APP_ORIGINS.has(origin)) return CORS
+  return { ...CORS, 'Access-Control-Allow-Origin': origin, Vary: 'Origin' }
 }
 
 export const onRequest: PagesFunction<Env> = async (context) => {
+  const res = await handle(context)
+  const extra = corsHeaders(context.request)
+  if (!extra['Access-Control-Allow-Origin']) return res
+  // next()가 돌려준 응답 헤더는 불변일 수 있어 복사본에 CORS 헤더를 붙임
+  const out = new Response(res.body, res)
+  for (const [k, v] of Object.entries(extra)) out.headers.set(k, v)
+  return out
+}
+
+async function handle(context: EventContext<Env, string, Record<string, unknown>>): Promise<Response> {
   const { request, env, next } = context
   const url = new URL(request.url)
 
@@ -23,9 +43,11 @@ export const onRequest: PagesFunction<Env> = async (context) => {
     return next()
   }
 
-  // 세션 쿠키 확인
-  const cookie    = request.headers.get('Cookie') ?? ''
-  const sessionId = parseCookie(cookie, 'session')
+  // 앱의 <img>는 Authorization 헤더를 못 붙여서 노트 이미지 GET만 ?token= 허용
+  const queryToken = request.method === 'GET' && url.pathname.startsWith('/api/notes/image/')
+    ? url.searchParams.get('token')
+    : null
+  const sessionId = getSessionId(request) ?? queryToken
 
   if (!sessionId) return unauthorized()
 

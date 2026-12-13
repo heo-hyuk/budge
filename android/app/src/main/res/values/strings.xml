@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">텅~ 장</string>
+    <string name="title_activity_main">텅~ 장</string>
+    <string name="package_name">com.tungjang.app</string>
+    <string name="custom_url_scheme">com.tungjang.app</string>
+</resources>

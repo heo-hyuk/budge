@@ -9,8 +9,14 @@ import { AuthProvider } from './contexts/AuthContext.tsx'
 import { ConfirmProvider } from './contexts/ConfirmContext.tsx'
 import { ThemeProvider } from './contexts/ThemeContext.tsx'
 import { ToastProvider } from './contexts/ToastContext.tsx'
+import { initNative, isNative } from './lib/native.ts'
 
-createRoot(document.getElementById('root')!).render(
+// 앱(Capacitor)은 OTA로 화면을 교체하므로 서비스워커 캐시가 끼면 옛 화면이 남을 수 있어 웹에서만 등록
+if (!isNative) {
+  void import('virtual:pwa-register').then(({ registerSW }) => registerSW({ immediate: true }))
+}
+
+void initNative().finally(() => createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <ThemeProvider>
       <ToastProvider>
@@ -25,4 +31,4 @@ createRoot(document.getElementById('root')!).render(
       </ToastProvider>
     </ThemeProvider>
   </StrictMode>,
-)
+))

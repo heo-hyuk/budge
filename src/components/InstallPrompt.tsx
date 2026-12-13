@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { isNative } from '../lib/native'
 
 const DISMISSED_KEY = 'budget:install-prompt-dismissed'
 
@@ -27,7 +28,7 @@ function InstallPrompt() {
   const [dismissed, setDismissed] = useState(() => localStorage.getItem(DISMISSED_KEY) === '1')
 
   useEffect(() => {
-    if (dismissed || isStandalone()) return
+    if (dismissed || isNative || isStandalone()) return
 
     if (isIOSDevice()) {
       setShowIOSHint(true)

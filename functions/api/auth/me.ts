@@ -1,5 +1,5 @@
 /// <reference types="@cloudflare/workers-types" />
-import { clearSessionCookie, parseCookie, validateNickname, verifyPassword } from '../../lib/auth'
+import { clearSessionCookie, getSessionId, validateNickname, verifyPassword } from '../../lib/auth'
 
 interface Env { DB: D1Database; NOTE_IMAGES: R2Bucket }
 
@@ -19,8 +19,7 @@ export const onRequestOptions: PagesFunction<Env> = async () =>
 
 /** 세션 쿠키에서 로그인한 user_id를 조회, 없으면 null */
 async function getUserId(request: Request, env: Env): Promise<string | null> {
-  const cookie    = request.headers.get('Cookie') ?? ''
-  const sessionId = parseCookie(cookie, 'session')
+  const sessionId = getSessionId(request)
   if (!sessionId) return null
 
   const session = await env.DB.prepare(

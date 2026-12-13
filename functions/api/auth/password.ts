@@ -1,5 +1,5 @@
 /// <reference types="@cloudflare/workers-types" />
-import { hashPassword, parseCookie, verifyPassword } from '../../lib/auth'
+import { hashPassword, getSessionId, verifyPassword } from '../../lib/auth'
 
 interface Env { DB: D1Database }
 
@@ -18,8 +18,7 @@ export const onRequestOptions: PagesFunction<Env> = async () =>
   new Response(null, { status: 204, headers: cors })
 
 export const onRequestPatch: PagesFunction<Env> = async ({ request, env }) => {
-  const cookie    = request.headers.get('Cookie') ?? ''
-  const sessionId = parseCookie(cookie, 'session')
+  const sessionId = getSessionId(request)
   if (!sessionId) return json({ error: '로그인이 필요합니다' }, 401)
 
   const session = await env.DB.prepare(

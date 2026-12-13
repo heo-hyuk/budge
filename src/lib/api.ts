@@ -1,4 +1,5 @@
 import type { AnnualSettlement, BenefitGroup, BenefitMatch, BoardPost, BoardPostType, Budget, BudgetStatus, Card, CardBenefit, DailySettlement, MonthlySettlement, NewBenefit, NewBenefitGroup, NewBoardPost, NewBudget, NewCard, NewNote, NewQuickTemplate, NewRecurring, NewTransaction, Note, NotificationLogEntry, QuickTemplate, RecentMerchant, RecurringTransaction, TaxEstimate, TaxType, Transaction, TransactionType, UpdateTransaction, UserTaxSettings, WeeklySettlement } from '../types'
+import { authedAssetUrl } from './native'
 
 /** 서버가 4xx/5xx로 응답했을 때 던지는 에러 (서버가 준 메시지를 그대로 보존) */
 export class ApiError extends Error {
@@ -263,7 +264,7 @@ export async function deleteNote(id: string): Promise<void> {
 
 /** 메모에 첨부된 이미지 URL(세션 쿠키 인증 필요, 본인 메모만 조회 가능) */
 export function noteImageUrl(noteId: string): string {
-  return `/api/notes/image/${noteId}`
+  return authedAssetUrl(`/api/notes/image/${noteId}`)
 }
 
 // ── 최근 구매처 자동완성 API ─────────────────────────────
