@@ -24,8 +24,7 @@
 - [x] 상태바 단색 아이콘 `ic_stat_notify` + manifest 기본 아이콘/색, .aab 빌드 통과
 
 ### 미완료 (사용자 작업 필요)
-- [ ] 원격 D1에 034 적용 — wrangler가 다른 계정(asdf1378kk)으로 로그인돼 있어 못 함 →
-      `npx wrangler login`(db848552) 후 `npx wrangler d1 execute budget-db --remote --file=migrations/034_add_fcm_tokens.sql`
+- [x] 원격 D1에 034 적용 + 두 크론 워커 재배포 완료 (FCM 시크릿 등록 전이라 FCM 발송은 skip 상태)
 - [ ] Firebase `google-services.json` → `android/app/` 후 .aab 재빌드
 - [ ] 워커 시크릿 `FCM_PROJECT_ID`/`FCM_CLIENT_EMAIL`/`FCM_PRIVATE_KEY` 등록 + 두 워커 재배포
 - [ ] 실기기 알림 수신 확인
