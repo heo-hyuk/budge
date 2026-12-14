@@ -12,7 +12,7 @@
 2. **Claude** — 키 경로 받으면 두 워커(`card-settlement-notifier`, `monthly-tax-reporter`)에
    `FCM_PROJECT_ID`/`FCM_CLIENT_EMAIL`/`FCM_PRIVATE_KEY` 시크릿 등록 + 재배포,
    `npm run android:sync` → `cd android && ./gradlew bundleRelease` (JAVA_HOME=Android Studio jbr)
-3. **실기기 테스트** — USB 디버깅 연결 후 로그인/OTA/엑셀 공유/앱 잠금/푸시 확인 (아직 한 번도 안 함)
+3. ~~**실기기 테스트**~~ — 완료 (158차, 알림 탭 이동만 확인 대기) — USB 디버깅 연결 후 로그인/OTA/엑셀 공유/앱 잠금/푸시 확인 (아직 한 번도 안 함)
 4. **Play Console** — 개인 계정이면 비공개 테스트 12명×14일, 데이터 보안(이메일·이름·금융기록·기기ID),
    계정 삭제 URL, 금융 기능 신고, 스토어 그래픽 1024×500. 첫 업로드 후 앱 서명 키 SHA-1을 Firebase에 추가
 
@@ -37,7 +37,9 @@
 - 참고: 폴드 기기는 USB가 자주 끊김 — 케이블 교체 후 안정. WebView 디버깅(`adb forward ... webview_devtools_remote_<pid>`)으로 원인 확인
 
 ### 미완료
-- [ ] 나머지 실기기 테스트 (엑셀 공유/앱 잠금/알림 탭 시 화면 이동)
+- [x] 실기기 테스트: 로그인 / 푸시 수신 / 엑셀 공유 / 앱 잠금 통과
+- [ ] 알림 탭 시 화면 이동 — 사용자 확인 대기
+- [x] 수정본으로 서명된 `app-release.aab` 재빌드 (versionCode 1, 12-14 16:50) — 다음: Play Console 등록
 
 ---
 
