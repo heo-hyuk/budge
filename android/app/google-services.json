@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "893590824354",
+    "project_id": "tungjang-5f61a",
+    "storage_bucket": "tungjang-5f61a.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:893590824354:android:af6e014fee98972e133efb",
+        "android_client_info": {
+          "package_name": "com.tungjang.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDTsB1z6hWD8wSjaUETxObPOTddSL9bBqU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

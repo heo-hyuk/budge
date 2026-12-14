@@ -20,6 +20,15 @@
 
 ---
 
+## 2026-12-14 (157차) — FCM 시크릿 등록 + .aab 재빌드
+
+### 작업 계획
+- `android/app/google-services.json` 커밋 (Firebase 프로젝트 `tungjang-5f61a`)
+- 두 워커(`card-settlement-notifier`, `monthly-tax-reporter`)에 `FCM_PROJECT_ID`/`FCM_CLIENT_EMAIL`/`FCM_PRIVATE_KEY` 등록 + 재배포
+- `npm run android:sync` → `bundleRelease`
+
+---
+
 ## 2026-12-13 (156차) — 앱 푸시 알림 (FCM)
 
 사용자 요청: "푸시기능도 무료면 추가해줘" (FCM 무료). 개인정보 최소 수집 방침 — 저장하는 건 FCM 토큰뿐.
