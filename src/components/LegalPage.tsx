@@ -5,7 +5,7 @@ interface Props {
 }
 
 const CONTACT_EMAIL = 'exgjgur4@gmail.com'
-const EFFECTIVE_DATE = '2026년 7월 28일'
+const EFFECTIVE_DATE = '2026년 12월 14일'
 
 function H2({ children }: { children: React.ReactNode }) {
   return <h2 className="mt-6 text-base font-bold text-neutral-800 dark:text-neutral-200 first:mt-0">{children}</h2>
@@ -37,6 +37,7 @@ function PrivacyContent() {
         <li>메모 및 첨부 이미지</li>
         <li>예산, 고정 수입/지출, 사업자 세금 설정 등 이용자가 입력한 그 외 가계부 관련 정보</li>
         <li>Push 알림을 신청한 경우 브라우저 알림 구독 정보</li>
+        <li>안드로이드 앱에서 알림을 켠 경우 기기 알림 토큰(FCM 토큰) — 알림을 끄거나 로그아웃하면 즉시 삭제됩니다</li>
       </Ul>
 
       <H2>2. 개인정보의 수집 및 이용 목적</H2>
@@ -49,6 +50,7 @@ function PrivacyContent() {
       <P>이용자의 개인정보를 외부에 판매하거나 제3자에게 제공하지 않습니다. 다만 서비스 운영을 위해 아래 인프라 제공업체에 데이터 처리를 위탁하고 있습니다.</P>
       <Ul>
         <li>Cloudflare, Inc. — 웹 호스팅, 데이터베이스, 이미지 저장소, 서버 인프라 제공</li>
+        <li>Google LLC (Firebase Cloud Messaging) — 안드로이드 앱 푸시 알림 발송 (기기 알림 토큰과 알림 문구만 전달)</li>
       </Ul>
 
       <H2>5. 쿠키 사용</H2>

@@ -29,6 +29,18 @@
 - 스토어 스크린샷 1080×1920 (헤드리스 Chrome, 데모 계정) → `store/screenshots/`
 - 그래픽 이미지 1024×500 → `store/feature-graphic.png`
 
+### 완료
+- [x] 개인정보처리방침: FCM 토큰 수집 항목 + Google LLC(FCM) 처리위탁 추가, 시행일 2026-12-14 → 웹 배포 완료
+- [x] 심사용 데모 계정 `playreview@example.com` 생성 (닉네임 텅장데모, 카드 2장 + 11~12월 거래 32건).
+      비밀번호는 저장소에 기록하지 않음 — 사용자에게 채팅으로 전달
+- [x] 스크린샷 1080×1920 3장 (`store/screenshots/` 홈·월간 정산·카드). 헤드리스 Chrome + Noto Sans KR, 설치 배너 숨김
+- [x] 그래픽 이미지 `store/feature-graphic.png` (원본 `store/feature-graphic.html`)
+- [x] 방침 반영해 `app-release.aab` 재빌드 (versionCode 1)
+
+### 미완료 (사용자)
+- [ ] Play Console 개발자 계정 → 앱 생성 → 비공개 테스트에 .aab 업로드, 데이터 보안·콘텐츠 등급 등 입력
+- [ ] 업로드 후 앱 서명 키 SHA-1 → Firebase 추가
+
 ---
 
 ## 2026-12-14 (158차) — 앱 알림 켜기 무반응 수정
