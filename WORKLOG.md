@@ -1,23 +1,26 @@
 # WORKLOG
 
-## ▶ 다음 세션 이어서 할 일 (2026-12-13 기록)
+## ▶ 다음 세션 이어서 할 일 (2026-12-14 기록)
 
-안드로이드 앱(Capacitor) 출시 준비 중 — 154~156차 참고, 상세 절차는 `ANDROID.md`.
+안드로이드 앱(Capacitor) 출시 준비 — 157~159차 참고, 상세 절차는 `ANDROID.md`.
+**현재: Play Console 개발자 계정 본인 인증 대기 중 (사용자)**
 
-0. ~~Firebase 설정 + FCM 시크릿 + .aab 재빌드~~ — 완료 (157차)
-1. ~~**Firebase 설정 (사용자)**~~ — 프로젝트 생성 → Android 앱 `com.tungjang.app` 추가
-   (SHA-1 업로드 키 `62:3B:B4:63:6C:0D:3E:8D:61:9E:33:E1:DB:D3:63:21:08:0C:2E:D1`)
-   - `google-services.json` → `android/app/`
-   - 서비스계정 비공개 키(JSON) → PC에 저장 후 경로만 전달 (채팅에 붙여넣기 X)
-2. **Claude** — 키 경로 받으면 두 워커(`card-settlement-notifier`, `monthly-tax-reporter`)에
-   `FCM_PROJECT_ID`/`FCM_CLIENT_EMAIL`/`FCM_PRIVATE_KEY` 시크릿 등록 + 재배포,
-   `npm run android:sync` → `cd android && ./gradlew bundleRelease` (JAVA_HOME=Android Studio jbr)
-3. ~~**실기기 테스트**~~ — 완료 (158차, 알림 탭 이동만 확인 대기) — USB 디버깅 연결 후 로그인/OTA/엑셀 공유/앱 잠금/푸시 확인 (아직 한 번도 안 함)
-4. **Play Console** — 개인 계정이면 비공개 테스트 12명×14일, 데이터 보안(이메일·이름·금융기록·기기ID),
-   계정 삭제 URL, 금융 기능 신고, 스토어 그래픽 1024×500. 첫 업로드 후 앱 서명 키 SHA-1을 Firebase에 추가
+완료: Firebase/FCM 설정·워커 시크릿, 실기기 테스트(로그인·푸시·엑셀 공유·앱 잠금), 알림 켜기 버그 수정,
+개인정보처리방침 FCM 반영·배포, 스토어 스크린샷 3장(`store/screenshots/`), 그래픽 이미지(`store/feature-graphic.png`),
+심사용 데모 계정 `playreview@example.com`(비밀번호는 사용자 보관), 최신 `app-release.aab`(versionCode 1, 12-14 16:59).
+
+인증 끝나면:
+1. **Play Console (사용자)** — 앱 만들기(`텅장 - 가계부`, 무료) → 비공개 테스트 트랙에 .aab 업로드
+   - 앱 콘텐츠: 방침 URL `/privacy`, 앱 액세스=데모 계정, 광고 없음, 18+, 금융 기능=개인 재무 관리만,
+     계정 삭제=마이페이지 → 회원 탈퇴 + 웹 URL, 콘텐츠 등급(사용자 상호작용: 예 — 문의 게시판)
+   - 데이터 보안: 수집 예/공유 아니요/전송 암호화/삭제 가능. 이름·이메일(필수), 기타 금융 정보(필수),
+     사진(선택, 메모 첨부), 기타 사용자 생성 콘텐츠(선택), 기기 ID(선택, FCM)
+   - 스토어: 카테고리 금융, 짧은/자세한 설명(159차 대화 초안), 아이콘 `public/icons/icon-512.png`
+   - 테스터 12명 × 14일 유지
+2. **Claude** — 업로드 후 받은 **앱 서명 키 SHA-1**을 Firebase(프로젝트 `tungjang-5f61a`)에 추가하도록 안내
+3. 미확인: 알림 탭 시 해당 화면으로 이동하는지
 
 결정 사항: 이메일 로그인만(소셜 로그인 X), Crashlytics X, 광고/결제 X, 도메인은 `budget-3wb.pages.dev` 유지.
-현재 상태: 서버·DB·워커 배포 완료, 앱 코드 완료, .aab 빌드 통과(서명됨), versionCode 1(미출시).
 
 ---
 
