@@ -4,7 +4,8 @@
 
 안드로이드 앱(Capacitor) 출시 준비 중 — 154~156차 참고, 상세 절차는 `ANDROID.md`.
 
-1. **Firebase 설정 (사용자)** — 프로젝트 생성 → Android 앱 `com.tungjang.app` 추가
+0. ~~Firebase 설정 + FCM 시크릿 + .aab 재빌드~~ — 완료 (157차)
+1. ~~**Firebase 설정 (사용자)**~~ — 프로젝트 생성 → Android 앱 `com.tungjang.app` 추가
    (SHA-1 업로드 키 `62:3B:B4:63:6C:0D:3E:8D:61:9E:33:E1:DB:D3:63:21:08:0C:2E:D1`)
    - `google-services.json` → `android/app/`
    - 서비스계정 비공개 키(JSON) → PC에 저장 후 경로만 전달 (채팅에 붙여넣기 X)
@@ -26,6 +27,15 @@
 - `android/app/google-services.json` 커밋 (Firebase 프로젝트 `tungjang-5f61a`)
 - 두 워커(`card-settlement-notifier`, `monthly-tax-reporter`)에 `FCM_PROJECT_ID`/`FCM_CLIENT_EMAIL`/`FCM_PRIVATE_KEY` 등록 + 재배포
 - `npm run android:sync` → `bundleRelease`
+
+### 완료
+- [x] `google-services.json` 커밋 (프로젝트 `tungjang-5f61a`, 패키지 `com.tungjang.app` 확인)
+- [x] 두 워커에 FCM 시크릿 3종 등록 + 재배포 (키 파일은 `C:\keys\`에 보관, 저장소 밖)
+- [x] android sync + `app-release.aab` 재빌드 통과 (google-services 플러그인 적용)
+
+### 미완료
+- [ ] 실기기 테스트 (로그인/OTA/엑셀 공유/앱 잠금/푸시 수신)
+- [ ] Play Console 등록 → 첫 업로드 후 앱 서명 키 SHA-1을 Firebase에 추가
 
 ---
 
