@@ -46,7 +46,7 @@
 - [x] tsc -b / oxlint / functions 타입 검사 통과
 
 ### 미완료
-- [ ] 배포 (`npm run deploy`)
+- [x] 배포 완료 (12-19, 사이트 200 · 연간 API 비로그인 401 정상)
 
 ---
 
