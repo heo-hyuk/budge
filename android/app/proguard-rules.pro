@@ -19,3 +19,6 @@
 # If you keep the line number information, uncomment this to
 # hide the original source file name.
 #-renamesourcefileattribute SourceFile
+
+# Room이 리플렉션으로 *_Impl 생성자를 찾음 — 제거되면 WorkManager(FCM 의존) 초기화에서 시작 즉시 크래시
+-keep class * extends androidx.room.RoomDatabase { <init>(); }

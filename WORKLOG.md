@@ -40,6 +40,14 @@ Play 비공개 테스트 설치본이 실행 직후 종료. logcat: `NoSuchMetho
 - `android/app/build.gradle` — versionCode 2 / versionName 1.0.1
 - `bundleRelease` 재빌드 → usage.txt로 생성자 유지 확인
 
+### 완료
+- [x] `proguard-rules.pro`에 `-keep class * extends androidx.room.RoomDatabase { <init>(); }` 추가
+- [x] versionCode 2 / versionName 1.0.1, `app-release.aab` 재빌드 (12-19 15:14)
+- [x] seeds.txt에 `WorkDatabase_Impl()` 생성자 유지 확인
+
+### 미완료 (사용자)
+- [ ] Play Console 비공개 테스트에 새 .aab(versionCode 2) 업로드 → 설치 후 실행 확인
+
 ---
 
 ## 2026-12-14 (159차) — Play Console 등록 준비물
