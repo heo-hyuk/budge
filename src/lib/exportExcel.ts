@@ -175,10 +175,15 @@ function buildSettlementGridSheet(
 
 // ── 시트 3: 월별요약 ────────────────────────────────────
 
-function buildMonthlySheet(txs: ExportTransaction[]): XLSX.WorkSheet {
-  // 월별 집계
+function buildMonthlySheet(txs: ExportTransaction[], settlements: MonthlySettlement[]): XLSX.WorkSheet {
+  // 월별 집계 — 정산 결과가 있으면 그 월계를 사용해 선택한 기준(출금일/거래일)과 정산표가 일치하게 함
   const monthMap = new Map<string, { income: number; expense: number }>()
-  for (const tx of txs) {
+  for (const s of settlements) {
+    const income = s.month_total.income.total ?? 0
+    const expense = s.month_total.expense.total ?? 0
+    if (income !== 0 || expense !== 0) monthMap.set(s.month, { income, expense })
+  }
+  for (const tx of settlements.length > 0 ? [] : txs) {
     const ym = tx.date.slice(0, 7)
     const cur = monthMap.get(ym) ?? { income: 0, expense: 0 }
     if (tx.type === 'income')  cur.income  += tx.amount
@@ -303,7 +308,7 @@ export async function exportTransactionsToExcel(
   }
 
   // 시트 3: 월별요약
-  XLSX.utils.book_append_sheet(wb, buildMonthlySheet(txs), '월별요약')
+  XLSX.utils.book_append_sheet(wb, buildMonthlySheet(txs, settlements), '월별요약')
 
   // 시트 4: 카드별정산
   XLSX.utils.book_append_sheet(wb, buildCardBillingSheet(txs, cards), '카드별정산')

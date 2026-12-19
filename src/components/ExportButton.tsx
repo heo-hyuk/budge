@@ -49,6 +49,7 @@ export default function ExportButton({ defaultPreset = 'this_month', year, month
   const [customEnd,   setCustomEnd]   = useState('')
   const [loading, setLoading]   = useState(false)
   const [error, setError]       = useState('')
+  const [basis, setBasis]       = useState<'billing' | 'transaction'>(getMonthlyBasis)
 
   async function handleExport() {
     setError('')
@@ -79,10 +80,12 @@ export default function ExportButton({ defaultPreset = 'this_month', year, month
       // "정산표" 시트용 — 화면(월간 정산)과 동일한 기준으로 월별 일별×분류 집계를 받아옴.
       // 카드 거래는 청구기간이 달력월 경계를 넘나들 수 있어(출금일 기준) 여기서 직접
       // 재집계하지 않고, 화면과 똑같은 서버 계산(calculateMonthlySettlement)을 그대로 재사용
-      const basis = getMonthlyBasis()
       let settlements: MonthlySettlement[] = []
       try {
-        const months = Array.from(new Set(data.transactions.map((t) => t.date.slice(0, 7)))).sort()
+        // 연간은 1~12월 전부 — 출금일 기준이면 거래가 없는 달에도 이전 청구분이 출금될 수 있음
+        const months = preset === 'this_year'
+          ? Array.from({ length: 12 }, (_, i) => `${year ?? currentYear()}-${String(i + 1).padStart(2, '0')}`)
+          : Array.from(new Set(data.transactions.map((t) => t.date.slice(0, 7)))).sort()
         settlements = await Promise.all(months.map((m) => fetchMonthlySettlement(m, basis)))
       } catch {
         // 정산표 시트만 생략하고 나머지 내보내기는 정상 진행
@@ -110,7 +113,7 @@ export default function ExportButton({ defaultPreset = 'this_month', year, month
       {/* 내보내기 버튼 */}
       <button
         type="button"
-        onClick={() => { setOpen(true); setError('') }}
+        onClick={() => { setOpen(true); setError(''); setBasis(getMonthlyBasis()) }}
         className="min-h-9 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 px-3 text-sm font-semibold text-neutral-700 dark:text-neutral-300 transition-colors hover:bg-neutral-50 dark:hover:bg-neutral-900 flex items-center gap-1.5"
       >
         <Download size={15} strokeWidth={2.25} /> 엑셀 내보내기
@@ -125,10 +128,27 @@ export default function ExportButton({ defaultPreset = 'this_month', year, month
           <div className="w-full max-w-sm rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-5 shadow-xl">
             <h3 className="text-base font-bold text-neutral-800 dark:text-neutral-200">엑셀 내보내기</h3>
             <p className="mt-0.5 text-xs text-neutral-500 dark:text-neutral-400">
-              거래내역 / 정산표(수입·지출 분리, 화면과 동일한{' '}
-              {getMonthlyBasis() === 'billing' ? '출금일' : '거래일'} 기준) /
-              월별요약 / 카드별정산 5개 시트로 내보냅니다
+              거래내역 / 정산표(수입·지출 분리) / 월별요약 / 카드별정산 5개 시트로 내보냅니다
             </p>
+
+            {/* 정산표·월별요약의 카드 지출 집계 기준 */}
+            <div className="mt-4 flex items-center justify-between gap-2">
+              <span className="text-xs font-semibold text-neutral-600 dark:text-neutral-400">카드 지출 집계</span>
+              <div className="flex rounded-lg bg-neutral-100 dark:bg-neutral-800 p-0.5">
+                {([['billing', '출금일 기준'], ['transaction', '거래일 기준']] as const).map(([id, label]) => (
+                  <button
+                    key={id}
+                    type="button"
+                    onClick={() => setBasis(id)}
+                    className={`min-h-7 rounded-md px-2.5 text-xs font-semibold transition-colors ${
+                      basis === id ? 'bg-white dark:bg-neutral-900 text-coral-600 dark:text-coral-200 shadow-sm' : 'text-neutral-500 dark:text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200'
+                    }`}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+            </div>
 
             {/* 기간 선택 */}
             <div className="mt-4 grid grid-cols-2 gap-2">
