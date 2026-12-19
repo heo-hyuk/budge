@@ -1,9 +1,14 @@
 import { useEffect, useState } from 'react'
 import LoadingSpinner from './LoadingSpinner'
+import { useToast } from '../contexts/ToastContext'
 import { fetchAnnualSettlement } from '../lib/api'
 import { getCategories } from '../lib/categories'
+import { migrateLegacyLocalStorage } from '../lib/legacyMigration'
+import { getMonthlyBasis, loadSettings, setMonthlyBasis } from '../lib/settings'
 import { filterSelectedCategories } from '../lib/settlementFilter'
 import type { AnnualSettlement as AnnualSettlementData, SettlementExpenseBucket, SettlementIncomeBucket } from '../types'
+
+type DateBasis = 'billing' | 'transaction'
 
 function monthLabel(month: string): string {
   return `${parseInt(month.split('-')[1], 10)}월`
@@ -19,9 +24,11 @@ interface Props {
 }
 
 function AnnualSettlementTable({ year, categories = [] }: Props) {
+  const { showToast } = useToast()
   const [settlement, setSettlement] = useState<AnnualSettlementData | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
+  const [basis, setBasis] = useState<DateBasis>(getMonthlyBasis)
   const expenseCategories = getCategories('expense')
   const incomeCategories = getCategories('income')
 
@@ -32,16 +39,30 @@ function AnnualSettlementTable({ year, categories = [] }: Props) {
     ? filterSelectedCategories(categories, expenseCategories)
     : expenseCategories
 
+  // 월간 정산과 같은 서버 설정(monthlyBasis)을 공유 — 로드 완료 후 실제 값으로 재동기화
+  useEffect(() => {
+    migrateLegacyLocalStorage().then(loadSettings).then(() => setBasis(getMonthlyBasis()))
+  }, [])
+
+  async function changeBasis(next: DateBasis) {
+    setBasis(next)
+    try {
+      await setMonthlyBasis(next)
+    } catch (err) {
+      showToast(err instanceof Error ? err.message : '설정을 저장하지 못했습니다', 'error')
+    }
+  }
+
   function load() {
     setLoading(true)
     setError('')
-    fetchAnnualSettlement(year)
+    fetchAnnualSettlement(year, basis)
       .then(setSettlement)
       .catch((err) => setError(err instanceof Error ? err.message : '불러오기에 실패했습니다'))
       .finally(() => setLoading(false))
   }
 
-  useEffect(load, [year])
+  useEffect(load, [year, basis])
 
   function incomeSum(income: SettlementIncomeBucket): number {
     return categories.length > 0 ? activeIncomeCategories.reduce((s, c) => s + (income[c] ?? 0), 0) : (income.total ?? 0)
@@ -76,6 +97,30 @@ function AnnualSettlementTable({ year, categories = [] }: Props) {
 
   return (
     <div className="space-y-3">
+      <div className="flex items-center justify-end gap-1.5">
+        <span className="text-xs font-medium text-neutral-400 dark:text-neutral-500">카드 지출 집계</span>
+        <div className="flex rounded-lg bg-neutral-100 dark:bg-neutral-800 p-0.5">
+          <button
+            type="button"
+            onClick={() => changeBasis('billing')}
+            className={`min-h-7 rounded-md px-2.5 text-xs font-semibold transition-colors ${
+              basis === 'billing' ? 'bg-white dark:bg-neutral-900 text-coral-600 dark:text-coral-200 shadow-sm' : 'text-neutral-500 dark:text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200'
+            }`}
+          >
+            출금일 기준
+          </button>
+          <button
+            type="button"
+            onClick={() => changeBasis('transaction')}
+            className={`min-h-7 rounded-md px-2.5 text-xs font-semibold transition-colors ${
+              basis === 'transaction' ? 'bg-white dark:bg-neutral-900 text-coral-600 dark:text-coral-200 shadow-sm' : 'text-neutral-500 dark:text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200'
+            }`}
+          >
+            거래일 기준
+          </button>
+        </div>
+      </div>
+
       {loading ? (
         <p className="flex items-center gap-2 text-base text-neutral-500 dark:text-neutral-400">
           <LoadingSpinner size={18} /> 불러오는 중...

@@ -40,6 +40,14 @@
 - `src/lib/api.ts` — `fetchAnnualSettlement(year, basis)`
 - `src/components/AnnualSettlementTable.tsx` — 출금일/거래일 토글 (월간과 같은 설정 공유)
 
+### 완료
+- [x] 연간 정산 `basis` 지원 — billing이면 12개월 월간 정산(출금일 기준) 월계 합산 → 월간 화면과 합계 일치
+- [x] 연간 정산표에 "카드 지출 집계" 출금일/거래일 토글 추가 (monthlyBasis 설정 공유)
+- [x] tsc -b / oxlint / functions 타입 검사 통과
+
+### 미완료
+- [ ] 배포 (`npm run deploy`)
+
 ---
 
 ## 2026-12-19 (160차) — 릴리스 앱 실행 즉시 강제종료 수정

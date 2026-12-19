@@ -304,12 +304,34 @@ export interface AnnualSettlementResult {
   year_total: { income: CategoryBucket; expense: CategoryBucket }
 }
 
-/** 연간 정산 계산 — 1~12월을 행으로, 마지막에 연계 */
+/**
+ * 연간 정산 계산 — 1~12월을 행으로, 마지막에 연계
+ *
+ * basis='billing'이면 월간 정산(출금일 기준) 12개월치의 월계를 그대로 합산 —
+ * 청구주기가 달력월을 넘나드는 계산을 한 곳에만 두고 월간 화면과 합계를 일치시킴
+ */
 export async function calculateAnnualSettlement(
   db: D1Database,
   userId: string,
   year: string,  // 'YYYY'
+  basis: SettlementBasis = 'transaction',
 ): Promise<AnnualSettlementResult> {
+  if (basis === 'billing') {
+    const monthKeys = Array.from({ length: 12 }, (_, i) => `${year}-${String(i + 1).padStart(2, '0')}`)
+    const monthly = await Promise.all(monthKeys.map((mk) => calculateMonthlySettlement(db, userId, mk, 'billing')))
+    const yearTotal = { income: {} as CategoryBucket, expense: {} as CategoryBucket }
+    const months: AnnualSettlementMonth[] = monthly.map((ms) => {
+      for (const [cat, amt] of Object.entries(ms.month_total.income)) {
+        if (cat !== 'total') addAmount(yearTotal.income, cat, amt)
+      }
+      for (const [cat, amt] of Object.entries(ms.month_total.expense)) {
+        if (cat !== 'total') addAmount(yearTotal.expense, cat, amt)
+      }
+      return { month: ms.month, income: ms.month_total.income, expense: ms.month_total.expense }
+    })
+    return { year, months, year_total: yearTotal }
+  }
+
   const yearStart = `${year}-01-01`
   const yearEnd = `${year}-12-31`
 

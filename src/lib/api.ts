@@ -308,8 +308,8 @@ export async function fetchMonthlySettlement(month: string, basis: 'billing' | '
   return apiRequest<MonthlySettlement>(`/api/settlement/monthly?month=${encodeURIComponent(month)}&basis=${basis}`, undefined, '월간 정산을 불러오지 못했습니다')
 }
 
-export async function fetchAnnualSettlement(year: string): Promise<AnnualSettlement> {
-  return apiRequest<AnnualSettlement>(`/api/settlement/annual?year=${encodeURIComponent(year)}`, undefined, '연간 정산을 불러오지 못했습니다')
+export async function fetchAnnualSettlement(year: string, basis: 'billing' | 'transaction' = 'transaction'): Promise<AnnualSettlement> {
+  return apiRequest<AnnualSettlement>(`/api/settlement/annual?year=${encodeURIComponent(year)}&basis=${basis}`, undefined, '연간 정산을 불러오지 못했습니다')
 }
 
 // ── 엑셀 내보내기 API ────────────────────────────────────
