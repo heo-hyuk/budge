@@ -30,6 +30,18 @@
 
 ---
 
+## 2026-12-19 (160차) — 릴리스 앱 실행 즉시 강제종료 수정
+
+Play 비공개 테스트 설치본이 실행 직후 종료. logcat: `NoSuchMethodException: androidx.work.impl.WorkDatabase_Impl.<init>`
+→ R8(minify)이 WorkManager(FCM 의존) Room DB 생성자를 제거. 실기기 테스트는 디버그 빌드라 미발견.
+
+### 작업 계획
+- `android/app/proguard-rules.pro` — RoomDatabase 하위 클래스 생성자 keep 규칙 추가
+- `android/app/build.gradle` — versionCode 2 / versionName 1.0.1
+- `bundleRelease` 재빌드 → usage.txt로 생성자 유지 확인
+
+---
+
 ## 2026-12-14 (159차) — Play Console 등록 준비물
 
 ### 작업 계획
