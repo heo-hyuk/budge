@@ -30,6 +30,18 @@
 
 ---
 
+## 2026-12-19 (161차) — 연간 정산 출금일 기준 지원
+
+연간 정산이 거래일 기준으로만 집계됨(월간은 출금일/거래일 토글 있음) → 월간과 합계 불일치.
+
+### 작업 계획
+- `functions/lib/settlement.ts` — `calculateAnnualSettlement`에 basis 추가 (billing이면 월별 월간 정산 결과 합산)
+- `functions/api/settlement/annual.ts` — `basis` 쿼리 파라미터
+- `src/lib/api.ts` — `fetchAnnualSettlement(year, basis)`
+- `src/components/AnnualSettlementTable.tsx` — 출금일/거래일 토글 (월간과 같은 설정 공유)
+
+---
+
 ## 2026-12-19 (160차) — 릴리스 앱 실행 즉시 강제종료 수정
 
 Play 비공개 테스트 설치본이 실행 직후 종료. logcat: `NoSuchMethodException: androidx.work.impl.WorkDatabase_Impl.<init>`
