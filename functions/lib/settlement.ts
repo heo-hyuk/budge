@@ -220,33 +220,33 @@ export async function calculateMonthlySettlement(
   }
 
   // billing 기준의 일반 카드(청구일로 날짜를 옮기는 경우) 전용 — 포인트는 카드에
-  // 청구되지 않고 거래일에 바로 나간 돈이므로, 카드 청구분(amount-point_discount)만
-  // billingDate에 몰아 넣고 포인트분은 원래 거래일 버킷에 따로 더한다
+  // 청구되지 않으므로 카드 청구분(amount-point_discount)만 billingDate에 몰아 넣는다.
+  // 포인트분은 applyCardPointRows가 "이번 달 거래일" 기준으로 따로 더함 — 청구기간
+  // 조회 결과 안에서 거래일 버킷에 넣으면, 마감일>결제일 카드(예: 결제 14·마감 30)는
+  // 청구기간이 전월이라 거래일 버킷이 이번 달에 없어 포인트가 어느 달에도 안 잡힘
   function applyBillingCardRows(rows: SettlementTransaction[], billingDate: string) {
+    const billIdx = dayIndexByDate.get(billingDate)
+    if (billIdx === undefined) return
     for (const tx of rows) {
       if (tx.type === 'income') {
-        const dayIdx = dayIndexByDate.get(billingDate)
-        if (dayIdx === undefined) continue
-        addAmount(days[dayIdx].income, tx.category, tx.amount)
+        addAmount(days[billIdx].income, tx.category, tx.amount)
         addAmount(monthTotal.income, tx.category, tx.amount)
         continue
       }
+      const cardPortion = tx.amount - (tx.point_discount ?? 0)
+      addAmount(days[billIdx].expense, tx.category, cardPortion)
+      addAmount(monthTotal.expense, tx.category, cardPortion)
+    }
+  }
+
+  function applyCardPointRows(rows: SettlementTransaction[]) {
+    for (const tx of rows) {
       const pointPortion = tx.point_discount ?? 0
-      const cardPortion = tx.amount - pointPortion
-
-      const billIdx = dayIndexByDate.get(billingDate)
-      if (billIdx !== undefined) {
-        addAmount(days[billIdx].expense, tx.category, cardPortion)
-        addAmount(monthTotal.expense, tx.category, cardPortion)
-      }
-
-      if (pointPortion > 0) {
-        const txIdx = dayIndexByDate.get(tx.date)
-        if (txIdx !== undefined) {
-          addAmount(days[txIdx].expense, tx.category, pointPortion)
-          addAmount(monthTotal.expense, tx.category, pointPortion)
-        }
-      }
+      if (tx.type !== 'expense' || pointPortion <= 0) continue
+      const txIdx = dayIndexByDate.get(tx.date)
+      if (txIdx === undefined) continue
+      addAmount(days[txIdx].expense, tx.category, pointPortion)
+      addAmount(monthTotal.expense, tx.category, pointPortion)
     }
   }
 
@@ -277,6 +277,12 @@ export async function calculateMonthlySettlement(
           .bind(userId, card.id, start, end, userId)
           .all<SettlementTransaction>()
         applyBillingCardRows(results ?? [], billingDate)
+
+        const { results: pointRows } = await db
+          .prepare(`SELECT * FROM transactions WHERE user_id = ? AND card_id = ? AND date >= ? AND date <= ? AND unsettled = 0 AND point_discount > 0 ${EXCLUDE_PENDING_SETTLEMENT_SQL} ORDER BY date ASC`)
+          .bind(userId, card.id, monthStart, monthEnd, userId)
+          .all<SettlementTransaction>()
+        applyCardPointRows(pointRows ?? [])
       }
     }
   } else {

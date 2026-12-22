@@ -252,7 +252,8 @@ function buildCardBillingSheet(
             t.card_id === card.id &&
             (card.is_debit ? t.date.slice(0, 7) === month : t.date >= period.start && t.date <= period.end),
         )
-        .reduce((s, t) => s + t.amount, 0)
+        // 포인트 사용액은 카드에 청구되지 않으므로 제외 (월간 리포트 카드별 청구액과 일치)
+        .reduce((s, t) => s + t.amount - (t.point_discount ?? 0), 0)
 
       if (spent === 0) continue  // 해당 기간에 거래 없으면 생략
 

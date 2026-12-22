@@ -132,10 +132,12 @@ function MonthlyReport({ month, cards, categories = [] }: Props) {
   // 이번달 실제 카드 청구 합계(포인트 사용액 제외 — 카드에 청구되지 않는 금액)
   const totalCardBill = filteredCardBills.reduce((s, b) => s + b.amount, 0)
   // 카드 거래에서 쓴 포인트는 카드 청구에선 빠지지만, 포인트는 거래일에 바로
-  // 나간 돈이라 실지출에선 별도 항목으로 더해줘야 함(안 그러면 그만큼 누락됨)
-  const cardPointsUsed = filteredCardBills
-    .flatMap((b) => b.transactions)
-    .filter((t) => t.type === 'expense')
+  // 나간 돈이라 실지출에선 별도 항목으로 더해줘야 함(안 그러면 그만큼 누락됨).
+  // 청구기간 거래(cardBills)가 아니라 이번 달 거래일 기준(monthlyTx)으로 집계해야 함 —
+  // 마감일>결제일 카드는 청구기간이 전월이라 포인트가 다음 달로 밀리고 서버 정산과도 어긋남
+  const cardIds = new Set(cards.map((c) => c.id))
+  const cardPointsUsed = filteredMonthlyTx
+    .filter((t) => t.type === 'expense' && cardIds.has(t.card_id))
     .reduce((s, t) => s + t.point_discount, 0)
 
   // 실지출 = 현금지출 + 카드 청구액 + 카드 거래 포인트 사용액
