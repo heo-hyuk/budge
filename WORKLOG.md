@@ -42,6 +42,13 @@
 - `android:sync` → `bundleRelease`, 결과 .aab의 버전·서명·포함된 화면 파일 확인
 - `ota.config.json`의 `latestNativeBuild`는 스토어 게시가 끝난 뒤에 올림(먼저 올리면 받을 수 없는 업데이트를 안내하게 됨)
 
+### 완료
+- [x] versionCode 3 / versionName 1.0.2, `app-release.aab` 재빌드 (12-29 22:36), 바탕화면 `텅장_1.0.2.aab`로 복사
+
+### 미완료
+- [ ] Play Console 비공개 테스트(Alpha)에 업로드 → 설치·실행 확인 (사용자)
+- [ ] 게시 후 `ota.config.json` `latestNativeBuild` 3으로 올릴지 결정
+
 ---
 
 ## 2026-12-29 (166차) — 삼성 폰 전 기종 화면 크기 대응 점검
