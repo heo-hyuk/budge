@@ -237,7 +237,7 @@ function MonthlyReport({ month, cards, categories = [] }: Props) {
           {cashIncomeList.length > 0 && (
             <div className="rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-5 shadow-sm">
               <h3 className="text-base font-bold text-neutral-700 dark:text-neutral-300 mb-3">현금 수입 내역</h3>
-              <ul className="space-y-2">
+              <ul className="grid grid-cols-1 gap-2 tablet:grid-cols-2 tablet:gap-x-8">
                 {cashIncomeList.map((tx) => (
                   <li key={tx.id} className="flex justify-between items-center gap-2">
                     <div className="min-w-0">
@@ -258,7 +258,7 @@ function MonthlyReport({ month, cards, categories = [] }: Props) {
           {cardIncomeList.length > 0 && (
             <div className="rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-5 shadow-sm">
               <h3 className="text-base font-bold text-neutral-700 dark:text-neutral-300 mb-3">카드 입금 내역</h3>
-              <ul className="space-y-2">
+              <ul className="grid grid-cols-1 gap-2 tablet:grid-cols-2 tablet:gap-x-8">
                 {cardIncomeList.map((tx) => (
                   <li key={tx.id} className="flex justify-between items-center gap-2">
                     <div className="min-w-0">
@@ -297,12 +297,12 @@ function MonthlyReport({ month, cards, categories = [] }: Props) {
 
       {/* 카드별 청구 내역 (지출정산에서만) */}
       {view === 'expense' && filteredCardBills.length > 0 && (
-        <div className="space-y-3">
-          <h3 className="text-base font-bold text-neutral-700 dark:text-neutral-300">카드별 청구 내역</h3>
+        <div className="grid grid-cols-1 gap-3 tablet:grid-cols-2">
+          <h3 className="text-base font-bold text-neutral-700 dark:text-neutral-300 tablet:col-span-2">카드별 청구 내역</h3>
           {filteredCardBills.map((bill) => (
             <div
               key={bill.card.id}
-              className="rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-sm overflow-hidden"
+              className={`rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-sm overflow-hidden ${expandedCard === bill.card.id ? 'tablet:col-span-2' : ''}`}
             >
               {/* 카드 헤더 */}
               <button
@@ -375,7 +375,7 @@ function MonthlyReport({ month, cards, categories = [] }: Props) {
       {view === 'expense' && cashExpense > 0 && (
         <div className="rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-5 shadow-sm">
           <h3 className="text-base font-bold text-neutral-700 dark:text-neutral-300 mb-3">현금 지출 내역</h3>
-          <ul className="space-y-2">
+          <ul className="grid grid-cols-1 gap-2 tablet:grid-cols-2 tablet:gap-x-8">
             {filteredMonthlyTx
               .filter((t) => t.type === 'expense' && !t.card_id)
               .map((tx) => (

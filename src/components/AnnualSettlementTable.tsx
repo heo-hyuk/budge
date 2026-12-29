@@ -138,7 +138,7 @@ function AnnualSettlementTable({ year, categories = [] }: Props) {
         </div>
       ) : settlement && (
         <div className="overflow-x-auto rounded-lg border border-neutral-200 dark:border-neutral-800">
-          <table className="w-full min-w-[780px] border-collapse text-sm">
+          <table className="w-full min-w-[780px] border-collapse tablet:min-w-0 text-sm">
             <caption className="sr-only">{year}년 연간 정산</caption>
             <thead>
               <tr className="bg-neutral-100 dark:bg-neutral-800">

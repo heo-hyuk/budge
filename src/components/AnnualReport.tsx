@@ -85,6 +85,8 @@ function AnnualReport({ year, categories = [] }: Props) {
         </div>
       </div>
 
+      {/* 넓은 태블릿 가로/데스크탑에서는 차트와 숫자 표를 나란히 */}
+      <div className="space-y-4 xl:grid xl:grid-cols-2 xl:items-start xl:gap-4 xl:space-y-0">
       {/* 월별 바 차트 */}
       <div className="rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-5 shadow-sm">
         <div className="flex items-center gap-4 mb-4 text-xs text-neutral-500 dark:text-neutral-400">
@@ -153,6 +155,7 @@ function AnnualReport({ year, categories = [] }: Props) {
             </tbody>
           </table>
         </div>
+      </div>
       </div>
     </div>
   )

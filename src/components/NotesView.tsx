@@ -530,7 +530,7 @@ function NotesView({ month }: Props) {
 
       {view === 'list' ? (
         <div className="rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-sm overflow-hidden">
-          <ul>
+          <ul className="tablet:grid tablet:grid-cols-2">
             {dates.map((date) => {
               const dayNotes = notesByDate.get(date) ?? []
               const day = parseInt(date.split('-')[2], 10)
@@ -540,7 +540,7 @@ function NotesView({ month }: Props) {
               return (
                 <li
                   key={date}
-                  className={`flex items-start gap-3 border-b border-neutral-100 dark:border-neutral-800 px-4 py-3 last:border-b-0 ${isToday ? 'bg-coral-50/60 dark:bg-coral-900/25' : ''}`}
+                  className={`flex items-start gap-3 border-b border-neutral-100 dark:border-neutral-800 px-4 py-3 last:border-b-0 tablet:odd:border-r ${isToday ? 'bg-coral-50/60 dark:bg-coral-900/25' : ''}`}
                 >
                   {/* 날짜 열 — 엑셀처럼 좌측에 세로로 고정 */}
                   <div className={`w-12 shrink-0 text-center ${isToday ? 'text-coral-600 dark:text-coral-200' : 'text-neutral-500 dark:text-neutral-400'}`}>
@@ -559,10 +559,10 @@ function NotesView({ month }: Props) {
           </ul>
         </div>
       ) : (
-        <div className="space-y-3">
-          {/* 달력 그리드 — 폭을 좁혀 셀을 작게 만들고, 아래 메모 상세가 상대적으로 더
-              눈에 띄게 함 */}
-          <div className="mx-auto w-full max-w-[300px] rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-sm p-2.5">
+        <div className="space-y-3 tablet:grid tablet:grid-cols-2 tablet:items-start tablet:gap-4 tablet:space-y-0">
+          {/* 달력 그리드 — 폰에서는 폭을 좁혀 셀을 작게 만들고, 아래 메모 상세가 상대적으로 더
+              눈에 띄게 함. 태블릿 이상에서는 메모 상세와 나란히 놓고 폭을 다 씀 */}
+          <div className="mx-auto w-full max-w-[300px] tablet:max-w-none rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-sm p-2.5">
             <div className="mb-1 grid grid-cols-7 gap-0.5 text-center text-[11px] font-semibold text-neutral-400 dark:text-neutral-500">
               {WEEKDAY_LABELS.map((w) => <div key={w}>{w}</div>)}
             </div>

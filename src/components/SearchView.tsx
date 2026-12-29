@@ -179,7 +179,7 @@ function SearchView({ cards }: Props) {
 
         {/* 필터 패널 */}
         {showFilters && (
-          <div className="rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-4 space-y-4 shadow-sm">
+          <div className="rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 p-4 grid grid-cols-1 gap-4 shadow-sm tablet:grid-cols-2 tablet:gap-x-6">
 
             {/* 수입 / 지출 */}
             <div>
@@ -402,7 +402,7 @@ function SearchView({ cards }: Props) {
             <button
               type="submit"
               disabled={loading}
-              className="w-full min-h-10 rounded-xl bg-coral-400 text-sm font-bold text-white transition-colors hover:bg-coral-600 disabled:opacity-40"
+              className="w-full min-h-10 rounded-xl bg-coral-400 tablet:col-span-2 text-sm font-bold text-white transition-colors hover:bg-coral-600 disabled:opacity-40"
             >
               {loading ? '검색 중...' : '필터 적용하여 검색'}
             </button>
@@ -462,7 +462,7 @@ function SearchView({ cards }: Props) {
               )}
             </div>
           ) : (
-            <div className="space-y-4">
+            <div className="grid grid-cols-1 gap-4 tablet:grid-cols-2 tablet:items-start">
               {Array.from(groups.entries()).map(([date, items]) => (
                 <div key={date} className="rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-sm">
                   <h3 className="border-b border-neutral-100 dark:border-neutral-800 px-4 py-2.5 text-sm font-bold text-neutral-500 dark:text-neutral-400">

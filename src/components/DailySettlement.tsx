@@ -102,8 +102,11 @@ function DailySettlement({ onEditTransaction, categories = [] }: Props) {
             <span className="text-base font-bold text-neutral-700 dark:text-neutral-300">{formatWon(settlement.prev_balance)}</span>
           </div>
 
+          {/* 태블릿 이상에서는 수입/지출을 좌우로 나란히 — 합계 줄은 두 칸의 바닥에 맞춰 정렬 */}
+          <div className="tablet:grid tablet:grid-cols-2 tablet:gap-6">
+          <div className="tablet:flex tablet:flex-col">
           {/* 수입내용 */}
-          <div className="mt-3">
+          <div className="mt-3 tablet:flex-1">
             <p className="text-sm font-bold text-neutral-700 dark:text-neutral-300">수입내용</p>
             {incomes.length === 0 ? (
               <p className="mt-1.5 text-sm text-neutral-400 dark:text-neutral-500">내역 없음</p>
@@ -132,9 +135,11 @@ function DailySettlement({ onEditTransaction, categories = [] }: Props) {
             <span className="text-sm font-bold text-blue-800 dark:text-blue-300">수입합계</span>
             <span className="text-base font-bold text-blue-700 dark:text-blue-300">{formatWon(incomeTotal)}</span>
           </div>
+          </div>
 
+          <div className="tablet:flex tablet:flex-col">
           {/* 지출내용 */}
-          <div className="mt-4">
+          <div className="mt-4 tablet:mt-3 tablet:flex-1">
             <p className="text-sm font-bold text-neutral-700 dark:text-neutral-300">지출내용</p>
             {expenses.length === 0 ? (
               <p className="mt-1.5 text-sm text-neutral-400 dark:text-neutral-500">내역 없음</p>
@@ -162,6 +167,8 @@ function DailySettlement({ onEditTransaction, categories = [] }: Props) {
           <div className="mt-2 flex items-center justify-between rounded-lg bg-coral-50 dark:bg-coral-900/30 px-3 py-2">
             <span className="text-sm font-bold text-coral-800 dark:text-coral-200">지출합계</span>
             <span className="text-base font-bold text-coral-600 dark:text-coral-200">{formatWon(expenseTotal)}</span>
+          </div>
+          </div>
           </div>
 
           {/* 오늘잔액 */}

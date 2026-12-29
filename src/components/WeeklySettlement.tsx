@@ -126,7 +126,7 @@ function WeeklySettlement({ categories = [] }: Props) {
         </div>
       ) : settlement && (
         <div className="overflow-x-auto rounded-lg border border-neutral-200 dark:border-neutral-800">
-          <table className="w-full min-w-[780px] border-collapse text-sm">
+          <table className="w-full min-w-[780px] border-collapse tablet:min-w-0 text-sm">
             <thead>
               <tr className="bg-neutral-100 dark:bg-neutral-800">
                 <th rowSpan={2} className="border border-neutral-200 dark:border-neutral-800 px-3 py-2 text-left align-bottom">날짜</th>
