@@ -27,6 +27,10 @@
 
 body {
   margin: 0;
+  /* 좁은 화면(폴드 커버 등)이나 글자 크게 설정에서 "지출"이 "지/출"처럼 글자 단위로
+     쪼개지는 것 방지 — 띄어쓰기 없이 긴 문자열만 예외로 줄바꿈 */
+  word-break: keep-all;
+  overflow-wrap: break-word;
 }
 
 :focus-visible {
@@ -63,8 +67,9 @@ input[type="date"] {
    orientation이 landscape가 되므로(펼친 폴드·태블릿에서 화면이 돌아가던 원인),
    키보드 영향을 받지 않는 기기 화면 크기로 "실제로 눕힌 폰"인지 함께 확인함.
    - 안드로이드: 눕히면 device-height가 폰의 짧은 변(500px 이하)이 됨
+     플립 커버 화면은 정사각형에 가까워 이 조건에 늘 걸리므로 비율(3:2 이상)로 제외
    - iOS: device-width가 방향과 무관하게 항상 짧은 변이라 뷰포트 폭과 비교 */
-@media screen and (orientation: landscape) and (max-width: 950px) and (max-device-height: 500px),
+@media screen and (orientation: landscape) and (max-width: 950px) and (max-device-height: 500px) and (min-device-aspect-ratio: 3/2),
   screen and (orientation: landscape) and (min-width: 501px) and (max-width: 950px) and (max-device-width: 500px) {
   body {
     transform: rotate(-90deg);

@@ -176,7 +176,7 @@ function BudgetManager({ statuses, month, onRefresh }: Props) {
         <button
           type="button"
           onClick={startAdd}
-          className="min-h-9 rounded-xl bg-coral-400 px-4 text-sm font-bold text-white transition-colors hover:bg-coral-600"
+          className="min-h-9 shrink-0 whitespace-nowrap rounded-xl bg-coral-400 px-4 text-sm font-bold text-white transition-colors hover:bg-coral-600"
         >
           + 예산 추가
         </button>
@@ -357,7 +357,7 @@ function BudgetManager({ statuses, month, onRefresh }: Props) {
                     </div>
 
                     {/* 금액 현황 */}
-                    <div className="mt-1 flex items-baseline gap-1.5">
+                    <div className="mt-1 flex flex-wrap items-baseline gap-x-1.5">
                       <span className={`text-lg font-extrabold ${isActive ? textColor(s.percentage) : 'text-neutral-400 dark:text-neutral-500'}`}>
                         {formatWon(s.spent)}
                       </span>

@@ -103,7 +103,7 @@ function AnnualSettlementTable({ year, categories = [] }: Props) {
           <button
             type="button"
             onClick={() => changeBasis('billing')}
-            className={`min-h-7 rounded-md px-2.5 text-xs font-semibold transition-colors ${
+            className={`min-h-7 whitespace-nowrap rounded-md px-2.5 text-xs font-semibold transition-colors ${
               basis === 'billing' ? 'bg-white dark:bg-neutral-900 text-coral-600 dark:text-coral-200 shadow-sm' : 'text-neutral-500 dark:text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200'
             }`}
           >
@@ -112,7 +112,7 @@ function AnnualSettlementTable({ year, categories = [] }: Props) {
           <button
             type="button"
             onClick={() => changeBasis('transaction')}
-            className={`min-h-7 rounded-md px-2.5 text-xs font-semibold transition-colors ${
+            className={`min-h-7 whitespace-nowrap rounded-md px-2.5 text-xs font-semibold transition-colors ${
               basis === 'transaction' ? 'bg-white dark:bg-neutral-900 text-coral-600 dark:text-coral-200 shadow-sm' : 'text-neutral-500 dark:text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200'
             }`}
           >

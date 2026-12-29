@@ -114,7 +114,7 @@ export default function ExportButton({ defaultPreset = 'this_month', year, month
       <button
         type="button"
         onClick={() => { setOpen(true); setError(''); setBasis(getMonthlyBasis()) }}
-        className="min-h-9 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 px-3 text-sm font-semibold text-neutral-700 dark:text-neutral-300 transition-colors hover:bg-neutral-50 dark:hover:bg-neutral-900 flex items-center gap-1.5"
+        className="min-h-9 shrink-0 whitespace-nowrap rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 px-3 text-sm font-semibold text-neutral-700 dark:text-neutral-300 transition-colors hover:bg-neutral-50 dark:hover:bg-neutral-900 flex items-center gap-1.5"
       >
         <Download size={15} strokeWidth={2.25} /> 엑셀 내보내기
       </button>

@@ -437,11 +437,11 @@ function CardManager({ cards, recurringItems, onRefresh }: Props) {
     return (
       <div
         key={b.id}
-        className={`rounded-xl border px-3 py-2.5 flex items-start justify-between gap-2 ${
+        className={`rounded-xl border px-3 py-2.5 flex flex-wrap items-start justify-between gap-2 ${
           isInactive ? 'border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-950 opacity-60' : 'border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900'
         }`}
       >
-        <div className="min-w-0">
+        <div className="min-w-0 flex-[1_1_8rem]">
           <p className="text-sm font-semibold text-neutral-900 dark:text-neutral-100">
             {b.name}
             {b.benefit_type === 'cashback' && (
@@ -464,7 +464,7 @@ function CardManager({ cards, recurringItems, onRefresh }: Props) {
             {b.min_spend > 0 && <span>최소 {formatWon(b.min_spend)}</span>}
           </div>
         </div>
-        <div className="flex gap-1 shrink-0">
+        <div className="ml-auto flex gap-1 shrink-0">
           <button
             type="button"
             onClick={() => handleToggleBenefitActive(b)}
@@ -892,7 +892,7 @@ function CardManager({ cards, recurringItems, onRefresh }: Props) {
                         </div>
 
                         {/* 할인 유형 + 값 */}
-                        <div className="grid grid-cols-2 gap-2">
+                        <div className="grid grid-cols-1 gap-2 min-[340px]:grid-cols-2">
                           <div>
                             <label className="block text-xs font-semibold text-neutral-600 dark:text-neutral-400 mb-1">할인 유형</label>
                             <div className="flex gap-1">
@@ -901,7 +901,7 @@ function CardManager({ cards, recurringItems, onRefresh }: Props) {
                                   key={t}
                                   type="button"
                                   onClick={() => setBenefitForm((f) => ({ ...f, discount_type: t }))}
-                                  className={`flex-1 min-h-9 rounded-lg text-xs font-semibold transition-colors ${
+                                  className={`flex-1 min-h-9 whitespace-nowrap rounded-lg text-xs font-semibold transition-colors ${
                                     benefitForm.discount_type === t
                                       ? 'bg-coral-400 text-white'
                                       : 'bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-400 hover:bg-neutral-200 dark:hover:bg-neutral-700'

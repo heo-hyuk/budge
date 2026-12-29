@@ -377,8 +377,8 @@ function App() {
       <div className="min-w-0 flex-1">
       {/* 헤더 */}
       <header className="border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 px-4 py-3 sticky top-0 z-10 shadow-sm">
-        <div className="mx-auto max-w-5xl flex items-center justify-between gap-1">
-          <div className="flex items-center gap-2 shrink-0">
+        <div className="mx-auto max-w-5xl flex items-center justify-between gap-1 max-[429px]:flex-wrap max-[429px]:gap-y-2">
+          <div className="flex items-center gap-2 shrink-0 max-[429px]:mr-auto">
             {/* 햄버거 버튼 — 모바일 전용 (데스크탑은 좌측 상시 사이드바로 대체) */}
             <button
               type="button"
@@ -395,11 +395,12 @@ function App() {
 
           {/* 월 네비게이션 (홈·예산·메모·비정산·수입계산기·지출계산기·배송·카드정산기 탭에서 표시) */}
           {(activeTab === 'home' || activeTab === 'budget' || activeTab === 'notes' || activeTab === 'unsettled' || activeTab === 'incomeCalculator' || activeTab === 'expenseCalculator' || activeTab === 'taxCalculator' || activeTab === 'delivery' || activeTab === 'cardSettlement') && (
-            <div className="flex items-center gap-1">
+            // 일반 폰 폭(430px 미만)에서는 한 줄에 다 들어가지 않아 월 이동을 둘째 줄로 내림
+            <div className="flex items-center gap-1 max-[429px]:order-last max-[429px]:w-full max-[429px]:justify-center">
               <button onClick={() => setSelectedMonth((m) => shiftMonth(m, -1))}
                 className="min-h-8 shrink-0 rounded-lg bg-neutral-100 dark:bg-neutral-800 px-2 text-sm font-semibold text-neutral-700 dark:text-neutral-300 transition-colors hover:bg-neutral-200 dark:hover:bg-neutral-700"
               >◀</button>
-              <span className="min-w-20 text-center text-sm font-bold text-neutral-800 dark:text-neutral-200">
+              <span className="min-w-20 whitespace-nowrap text-center text-sm font-bold text-neutral-800 dark:text-neutral-200">
                 {monthLabel}
               </span>
               {/* 메모 탭은 일기 성격이라, 홈 탭은 예정된 지출/수입 미리 입력이 필요할 수 있어
@@ -436,8 +437,10 @@ function App() {
               기기에서 헤더 합계 폭이 뷰포트를 넘던 실제 버그). 버튼에
               w-full+overflow-hidden을 줘야 부모(wrapper)가 줄어든 실제
               폭만큼만 렌더링되고, 그 안의 텍스트도 truncate가 적용됨 —
-              안 그러면 wrapper만 줄고 버튼 내용물은 그대로 삐져나옴 */}
-          <div className="relative min-w-0 shrink">
+              안 그러면 wrapper만 줄고 버튼 내용물은 그대로 삐져나옴.
+              두 줄 헤더(430px 미만)에서는 긴 닉네임이 혼자 다음 줄로 밀리지
+              않도록 첫 줄의 나머지 요소 폭(15rem)을 뺀 만큼으로 제한 */}
+          <div className="relative min-w-0 shrink max-[429px]:max-w-[calc(100vw-15rem)]">
             <button
               type="button"
               onClick={() => setUserMenuOpen((v) => !v)}

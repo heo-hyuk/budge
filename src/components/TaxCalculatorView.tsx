@@ -72,7 +72,7 @@ function TaxCalculatorView({ month, onOpenMyPage }: Props) {
           <UiCard className="py-6 text-center">
             <p className="text-sm font-semibold text-neutral-500 dark:text-neutral-400">세후 예상 순수익</p>
             <div className="mt-2 flex flex-wrap items-center justify-center gap-2">
-              <p className={`text-4xl font-bold ${estimate.real_net_income < 0 ? 'text-red-500' : 'text-neutral-900 dark:text-neutral-100'}`}>
+              <p className={`text-4xl max-[339px]:text-2xl font-bold ${estimate.real_net_income < 0 ? 'text-red-500' : 'text-neutral-900 dark:text-neutral-100'}`}>
                 {formatWon(estimate.real_net_income)}
               </p>
               <span className="shrink-0 rounded-full bg-coral-100 dark:bg-coral-900/40 px-2.5 py-1 text-xs font-bold text-coral-700 dark:text-coral-200">

@@ -160,7 +160,7 @@ function MonthlyReport({ month, cards, categories = [] }: Props) {
             <button
               type="button"
               onClick={() => changeBasis('billing')}
-              className={`min-h-7 rounded-md px-2.5 text-xs font-semibold transition-colors ${
+              className={`min-h-7 whitespace-nowrap rounded-md px-2.5 text-xs font-semibold transition-colors ${
                 basis === 'billing' ? 'bg-white dark:bg-neutral-900 text-coral-600 dark:text-coral-200 shadow-sm' : 'text-neutral-500 dark:text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200'
               }`}
             >
@@ -169,7 +169,7 @@ function MonthlyReport({ month, cards, categories = [] }: Props) {
             <button
               type="button"
               onClick={() => changeBasis('transaction')}
-              className={`min-h-7 rounded-md px-2.5 text-xs font-semibold transition-colors ${
+              className={`min-h-7 whitespace-nowrap rounded-md px-2.5 text-xs font-semibold transition-colors ${
                 basis === 'transaction' ? 'bg-white dark:bg-neutral-900 text-coral-600 dark:text-coral-200 shadow-sm' : 'text-neutral-500 dark:text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200'
               }`}
             >
@@ -192,7 +192,7 @@ function MonthlyReport({ month, cards, categories = [] }: Props) {
             <p className="text-lg font-extrabold text-coral-600 dark:text-coral-200">{formatWon(totalExpense)}</p>
           </div>
         </div>
-        <div className="mt-3 pt-3 border-t border-neutral-200 dark:border-neutral-800 flex items-baseline justify-between">
+        <div className="mt-3 pt-3 border-t border-neutral-200 dark:border-neutral-800 flex flex-wrap items-baseline justify-between">
           <span className="text-base font-bold text-neutral-700 dark:text-neutral-300">잔액</span>
           <span className={`text-2xl font-extrabold ${balance >= 0 ? 'text-blue-700 dark:text-blue-300' : 'text-coral-600 dark:text-coral-200'}`}>
             {balance >= 0 ? '+' : ''}{formatWon(balance)}
@@ -308,9 +308,9 @@ function MonthlyReport({ month, cards, categories = [] }: Props) {
               <button
                 type="button"
                 onClick={() => setExpandedCard(expandedCard === bill.card.id ? null : bill.card.id)}
-                className="w-full flex items-center justify-between px-5 py-4 text-left transition-colors hover:bg-neutral-50 dark:hover:bg-neutral-900"
+                className="w-full flex flex-wrap items-center justify-between gap-y-1 px-5 py-4 text-left transition-colors hover:bg-neutral-50 dark:hover:bg-neutral-900"
               >
-                <div className="flex items-center gap-3 min-w-0">
+                <div className="flex min-w-0 flex-[1_1_11rem] items-center gap-3">
                   <div className="h-8 w-12 rounded-md shrink-0" style={{ backgroundColor: bill.card.color }} />
                   <div className="min-w-0">
                     <p className="truncate text-base font-bold text-neutral-900 dark:text-neutral-100">{bill.card.name}</p>
@@ -324,7 +324,7 @@ function MonthlyReport({ month, cards, categories = [] }: Props) {
                   </div>
                 </div>
                 {/* 금액/화살표는 줄어들면 안 되므로 shrink-0 — 없으면 "0원"조차 글자 단위로 쪼개짐 */}
-                <div className="shrink-0 whitespace-nowrap text-right pl-2">
+                <div className="ml-auto shrink-0 whitespace-nowrap text-right pl-2">
                   <p className="text-base font-bold text-coral-600 dark:text-coral-200">{formatWon(bill.amount)}</p>
                   <p className="mt-0.5 flex justify-end text-neutral-400 dark:text-neutral-500">
                     {expandedCard === bill.card.id ? <span>▲</span> : <span>▼</span>}

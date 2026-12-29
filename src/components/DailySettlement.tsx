@@ -172,7 +172,7 @@ function DailySettlement({ onEditTransaction, categories = [] }: Props) {
           </div>
 
           {/* 오늘잔액 */}
-          <div className="mt-3 flex items-center justify-between rounded-xl bg-neutral-50 dark:bg-neutral-950 px-3 py-3">
+          <div className="mt-3 flex flex-wrap items-center justify-between rounded-xl bg-neutral-50 dark:bg-neutral-950 px-3 py-3">
             <span className="text-sm font-bold text-neutral-700 dark:text-neutral-300">오늘잔액</span>
             <span className="text-xl font-extrabold text-neutral-900 dark:text-neutral-100">{formatWon(settlement.today_balance)}</span>
           </div>

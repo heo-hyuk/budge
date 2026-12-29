@@ -312,7 +312,7 @@ function RecurringManager({ items, cards, onRefresh }: Props) {
         <button
           type="button"
           onClick={startAdd}
-          className="min-h-9 rounded-xl bg-coral-400 px-4 text-sm font-bold text-white transition-colors hover:bg-coral-600"
+          className="min-h-9 shrink-0 whitespace-nowrap rounded-xl bg-coral-400 px-4 text-sm font-bold text-white transition-colors hover:bg-coral-600"
         >
           + 항목 추가
         </button>

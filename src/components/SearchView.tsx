@@ -137,12 +137,12 @@ function SearchView({ cards }: Props) {
             value={filters.q}
             onChange={(e) => set('q', e.target.value)}
             placeholder="구매처, 분류, 메모로 검색..."
-            className="min-h-11 flex-1 rounded-xl border border-neutral-300 dark:border-neutral-700 px-4 text-base transition-colors focus:border-coral-400 focus:outline-none focus:ring-2 focus:ring-coral-50 dark:focus:ring-coral-900/40"
+            className="min-h-11 min-w-0 flex-1 rounded-xl border border-neutral-300 dark:border-neutral-700 px-4 text-base transition-colors focus:border-coral-400 focus:outline-none focus:ring-2 focus:ring-coral-50 dark:focus:ring-coral-900/40"
           />
           <button
             type="submit"
             disabled={loading}
-            className="min-h-11 flex items-center justify-center rounded-xl bg-coral-400 px-5 text-sm font-bold text-white transition-colors hover:bg-coral-600 disabled:opacity-40"
+            className="min-h-11 shrink-0 whitespace-nowrap flex items-center justify-center rounded-xl bg-coral-400 px-5 text-sm font-bold text-white transition-colors hover:bg-coral-600 disabled:opacity-40"
           >
             {loading ? <LoadingSpinner size={16} /> : '검색'}
           </button>
@@ -497,7 +497,7 @@ function SearchView({ cards }: Props) {
                                 </span>
                               )}
                               {tx.memo && (
-                                <span className="text-xs text-neutral-400 dark:text-neutral-500">{renderMemoWithHighlights(tx.memo)}</span>
+                                <span className="min-w-0 text-xs text-neutral-400 [overflow-wrap:anywhere] dark:text-neutral-500">{renderMemoWithHighlights(tx.memo)}</span>
                               )}
                               {/* 할인 뱃지 — 카드 혜택 할인(금액에 실제로 반영됨) */}
                               {(tx.discount_amount ?? 0) > 0 && (

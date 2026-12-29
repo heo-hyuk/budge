@@ -444,8 +444,9 @@ function TransactionList({ transactions, cards, onDelete, onUpdate, onDuplicate 
                 <li key={tx.id}
                   className="flex flex-col gap-1 border-b border-neutral-100 dark:border-neutral-800 px-4 py-3 transition-colors last:border-b-0 hover:bg-neutral-50 dark:hover:bg-neutral-900"
                 >
-                  <div className="flex items-center justify-between gap-3">
-                    <div className="min-w-0">
+                  {/* 좁은 화면에서는 이름이 잘리는 대신 금액·버튼이 다음 줄로 내려감 */}
+                  <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5">
+                    <div className="min-w-0 flex-[1_1_8rem]">
                       <p className="truncate text-base font-semibold text-neutral-900 dark:text-neutral-100">
                         {tx.merchant || tx.category}
                       </p>
@@ -486,7 +487,7 @@ function TransactionList({ transactions, cards, onDelete, onUpdate, onDuplicate 
                         )}
                       </div>
                     </div>
-                    <div className="flex shrink-0 items-center gap-2">
+                    <div className="ml-auto flex max-w-full flex-wrap items-center justify-end gap-2">
                       <div className="flex flex-col items-end">
                         {/* 카드 혜택 할인이 적용된 거래는 할인 전 금액도 함께 보여줌(취소선) — 포인트는
                             할인이 아니라 금액에 영향이 없으므로 여기 포함하지 않음 */}

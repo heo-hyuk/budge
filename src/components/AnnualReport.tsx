@@ -97,7 +97,7 @@ function AnnualReport({ year, categories = [] }: Props) {
           {stats.map((m) => (
             <div key={m.month}>
               <div className="flex items-center gap-2 mb-1">
-                <span className="w-6 text-xs font-semibold text-neutral-500 dark:text-neutral-400 shrink-0">
+                <span className="w-8 whitespace-nowrap text-xs font-semibold text-neutral-500 dark:text-neutral-400 shrink-0">
                   {m.label}
                 </span>
                 <div className="flex-1 space-y-1">
