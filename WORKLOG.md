@@ -10,7 +10,7 @@
 남은 것(사용자): 테스터 확정 인원만 우선 등록 → 12명 채우기(지인/품앗이) → 12명 동시 참여 14일 유지 → 프로덕션 액세스 신청.
 검토 통과·출시됨(12-18). 테스터 참여 링크: https://play.google.com/apps/testing/com.tungjang.app
 1.0.1(versionCode 2) 업로드·실행 확인 완료(12-29), 품앗이 카페 모집글 문구 작성함(12-29).
-테스터 관리 방식을 구글 그룹 `tungjang-testers@googlegroups.com`으로 전환(누구나 가입 가능, 기존 5명 추가 완료) — 12-29 검토 통과·적용 확인.
+테스터 관리 방식을 구글 그룹 `tungjang-testers@googlegroups.com`으로 전환(누구나 가입 가능, 현재 회원 2명) — 12-29 검토 통과·적용 확인.
 그룹 가입 링크: https://groups.google.com/g/tungjang-testers
 12명 달성일 알려주면 신청 가능일 기록할 것. 경고 '네이티브 디버그 기호 미업로드'는 무시(플러그인 .so, 직접 작성 네이티브 코드 없음).**
 
