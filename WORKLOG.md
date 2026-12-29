@@ -33,6 +33,20 @@
 
 ---
 
+## 2026-12-29 (165차) — 정산·메모·검색 화면 태블릿 배치 추가
+
+164차에서 제외했던 화면들. 폰 배치는 그대로 두고 `tablet`(672px) 이상에서만 배치를 추가.
+
+### 작업 계획
+- `DailySettlement.tsx` — 수입/지출 좌우 2단
+- `WeeklySettlement.tsx`, `MonthlySettlementTable.tsx`, `AnnualSettlementTable.tsx` — 표 최소 폭 780px를 태블릿에서 해제(불필요한 가로 스크롤 제거)
+- `MonthlyReport.tsx` — 카드별 청구·내역 목록 2열
+- `AnnualReport.tsx` — 넓은 화면(1280px~)에서 차트와 표 나란히
+- `NotesView.tsx` — 목록 2열, 달력 보기는 달력과 메모 상세 나란히
+- `SearchView.tsx` — 필터 2열, 검색 결과 2열
+
+---
+
 ## 2026-12-29 (164차) — 폴드에서 키보드 열면 화면이 가로로 회전되는 문제 + 태블릿 레이아웃
 
 사용자 제보: 폴드8에서 회원가입 입력란을 누르면 키보드가 올라오면서 화면이 가로로 바뀜. 태블릿 크기 최적화도 안 됨.
