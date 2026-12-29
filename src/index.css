@@ -12,6 +12,9 @@
   --color-coral-600: #993C1D;
   --color-coral-800: #712B13;
   --color-coral-900: #4A1B0C;
+
+  /* 펼친 폴드(약 700px)와 세로로 든 태블릿부터 2단 배치 */
+  --breakpoint-tablet: 42rem;
 }
 
 :root {
@@ -55,8 +58,14 @@ input[type="date"] {
    PWA에서 오히려 렌더링이 깨지는 부작용이 있어(75차) 둘 다 못 씀 — 대신 뷰포트가
    실제 가로가 되면 CSS로 다시 세로처럼 보이게 강제로 회전시킴. 태블릿/데스크탑의
    정상적인 가로 사용은 건드리지 않도록 폰 너비(아이폰 최대 가로 폭 932pt 기준
-   여유를 둔 950px)에서만 적용 */
-@media screen and (orientation: landscape) and (max-width: 950px) {
+   여유를 둔 950px)에서만 적용.
+   안드로이드는 키보드가 올라오면 뷰포트 높이가 줄어 세로로 들고 있어도
+   orientation이 landscape가 되므로(펼친 폴드·태블릿에서 화면이 돌아가던 원인),
+   키보드 영향을 받지 않는 기기 화면 크기로 "실제로 눕힌 폰"인지 함께 확인함.
+   - 안드로이드: 눕히면 device-height가 폰의 짧은 변(500px 이하)이 됨
+   - iOS: device-width가 방향과 무관하게 항상 짧은 변이라 뷰포트 폭과 비교 */
+@media screen and (orientation: landscape) and (max-width: 950px) and (max-device-height: 500px),
+  screen and (orientation: landscape) and (min-width: 501px) and (max-width: 950px) and (max-device-width: 500px) {
   body {
     transform: rotate(-90deg);
     transform-origin: left top;

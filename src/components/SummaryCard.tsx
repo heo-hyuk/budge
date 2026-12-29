@@ -22,7 +22,7 @@ function SummaryCard({ transactions, month }: Props) {
   const label = `${year}년 ${parseInt(mon)}월 요약`
 
   return (
-    <Card>
+    <Card className="@container">
       <h2 className="text-base font-bold text-neutral-700 dark:text-neutral-300">{label}</h2>
 
       {/* 잔액을 가장 크게 강조하고, 수입/지출은 보조 지표로 하단에 작게 표시 */}
@@ -31,8 +31,9 @@ function SummaryCard({ transactions, month }: Props) {
         <dd className="mt-1 text-3xl font-extrabold text-neutral-900 dark:text-neutral-100">{formatWon(balance)}</dd>
       </div>
 
-      {/* 좁은 화면에서는 큰 금액이 "원"만 다음 줄로 떨어지며 어색해지므로 세로로 쌓고, sm 이상에서 2열로 */}
-      <dl className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
+      {/* 좁은 화면에서는 큰 금액이 "원"만 다음 줄로 떨어지며 어색해지므로 세로로 쌓고, 카드 폭이
+          충분할 때만 2열로 (태블릿 2단 배치에선 화면이 넓어도 카드가 좁아 화면 폭 기준은 안 맞음) */}
+      <dl className="mt-3 grid grid-cols-1 gap-3 @sm:grid-cols-2">
         <div className="rounded-xl bg-blue-50 dark:bg-blue-950/40 p-3">
           <dt className="text-xs font-semibold text-blue-800 dark:text-blue-300">수입</dt>
           <dd className="mt-1 text-lg font-bold text-blue-700 dark:text-blue-300">{formatWon(income)}</dd>

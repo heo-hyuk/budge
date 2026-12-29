@@ -480,7 +480,7 @@ function App() {
           // 배열만 따로 만듦(정산·예산·잔액과 완전히 분리하는 기존 unsettled 원칙)
           const settledTransactions = transactions.filter((t) => t.unsettled !== 1)
           return (
-          <div className="lg:grid lg:grid-cols-[420px_1fr] lg:items-start lg:gap-6">
+          <div className="tablet:grid tablet:grid-cols-2 tablet:items-start tablet:gap-4 lg:gap-6 xl:grid-cols-[420px_minmax(0,1fr)]">
             <div className="space-y-4">
               {/* 모바일 좌우 스와이프로 월 이동 (라이브러리 없이 순수 touch 이벤트) */}
               <div onTouchStart={handleSwipeStart} onTouchEnd={handleSwipeEnd}>
@@ -533,7 +533,7 @@ function App() {
                 onEditApplied={() => setEditTarget(null)}
               />
             </div>
-            <div className="mt-4 space-y-4 lg:mt-0">
+            <div className="mt-4 space-y-4 tablet:mt-0">
               {loading ? (
                 <p className="flex items-center gap-2 text-base text-neutral-500 dark:text-neutral-400">
                   <LoadingSpinner size={18} /> 불러오는 중...

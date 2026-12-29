@@ -45,6 +45,17 @@
 - `src/components/SummaryCard.tsx`, `CardManager.tsx`, `RecurringManager.tsx`, `BudgetManager.tsx` — 2단에서 좁아진 칸에 맞춤, 목록 2열
 - 화면만 바뀌므로 OTA로 앱에 반영 (.aab 재업로드 불필요)
 
+### 완료
+- [x] `src/index.css` — 회전 규칙에 기기 화면 크기 조건 추가: 안드로이드는 `max-device-height: 500px`(눕힌 폰),
+      iOS는 `max-device-width: 500px` + 뷰포트 폭 501px 이상. 키보드만 열린 상태·폴드 펼침·태블릿은 회전 안 함
+- [x] `tablet` 브레이크포인트(42rem=672px) 추가, 홈 탭 2단 배치 (1280px 이상은 기존 420px+나머지 유지)
+- [x] 카드/고정 수입·지출/예산 목록 태블릿 2열, 카드 혜택을 펼치면 전체 폭
+- [x] 요약 카드·카드 목록 헤더는 화면 폭 대신 카드 폭 기준(container query)으로 전환
+- [x] lint / tsc -b / build 통과
+
+### 미완료 (사용자)
+- [ ] 실기기 확인: 폴드8 펼친 상태에서 회원가입 입력, 태블릿 화면 (기기가 없어 미검증)
+
 ---
 
 ## 2026-12-22 (163차) — 청구주기 어긋나는 카드(신한)의 포인트 사용액 누락 수정

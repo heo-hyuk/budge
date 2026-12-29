@@ -682,7 +682,7 @@ function RecurringManager({ items, cards, onRefresh }: Props) {
           <p className="mt-1 text-sm text-neutral-400 dark:text-neutral-500">월세, 구독료, 급여 등을 등록하면 매달 자동으로 기록됩니다</p>
         </div>
       ) : (
-        <div className="space-y-3">
+        <div className="grid grid-cols-1 gap-3 tablet:grid-cols-2">
           {items.map((item) => {
             const card = item.card_id ? cardMap.get(item.card_id) : null
             const isActive = item.active === 1

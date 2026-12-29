@@ -322,7 +322,7 @@ function BudgetManager({ statuses, month, onRefresh }: Props) {
           <p className="mt-1 text-sm text-neutral-400 dark:text-neutral-500">카테고리별 월 지출 한도를 설정해 보세요</p>
         </div>
       ) : (
-        <div className="space-y-3">
+        <div className="grid grid-cols-1 gap-3 tablet:grid-cols-2">
           {statuses.map((s) => {
             const pct = Math.min(s.percentage, 100)  // 바는 최대 100%
             const isActive = s.budget.active === 1

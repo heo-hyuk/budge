@@ -763,18 +763,18 @@ function CardManager({ cards, recurringItems, onRefresh }: Props) {
           <p className="mt-1 text-sm text-neutral-400 dark:text-neutral-500">카드를 추가하면 결제방법으로 선택할 수 있어요</p>
         </div>
       ) : (
-        <div className="space-y-3">
+        <div className="grid grid-cols-1 gap-3 tablet:grid-cols-2">
           {cards.map((card) => {
             const isOpen = openBenefitCardId === card.id
             return (
               <div
                 key={card.id}
-                className="rounded-2xl border border-l-4 border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-sm overflow-hidden"
+                className={`@container rounded-2xl border border-l-4 border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-sm overflow-hidden ${isOpen ? 'tablet:col-span-2' : ''}`}
                 style={{ borderLeftColor: card.color }}
               >
                 {/* 카드 헤더 — 좁은 화면에서는 이름 줄과 버튼 줄을 분리해야 이름이
-                    "테스..."처럼 과도하게 줄어들지 않음. sm 이상에서는 한 줄로 합침 */}
-                <div className="p-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                    "테스..."처럼 과도하게 줄어들지 않음. 카드 폭이 충분하면 한 줄로 합침 */}
+                <div className="p-4 flex flex-col gap-3 @md:flex-row @md:items-center @md:justify-between">
                   <div className="flex items-center gap-3 min-w-0">
                     {/* 카드 실물 썸네일 — 프리셋에서 이미지가 저장된 카드만 표시, 없거나
                         로드 실패 시 color 필드 기반 그라데이션 블록으로 폴백 */}
