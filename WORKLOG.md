@@ -33,6 +33,17 @@
 
 ---
 
+## 2026-12-29 (167차) — 앱 1.0.2 (versionCode 3) .aab 준비
+
+화면 수정(164~166차)을 앱에 기본 포함 — 새로 설치한 테스터가 첫 실행부터 수정된 화면을 보게 함.
+
+### 작업 계획
+- `android/app/build.gradle` — versionCode 3 / versionName 1.0.2
+- `android:sync` → `bundleRelease`, 결과 .aab의 버전·서명·포함된 화면 파일 확인
+- `ota.config.json`의 `latestNativeBuild`는 스토어 게시가 끝난 뒤에 올림(먼저 올리면 받을 수 없는 업데이트를 안내하게 됨)
+
+---
+
 ## 2026-12-29 (166차) — 삼성 폰 전 기종 화면 크기 대응 점검
 
 사용자 요청: 판매되는 모든 삼성 휴대폰 화면에 맞추기.
