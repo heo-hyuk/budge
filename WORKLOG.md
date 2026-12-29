@@ -46,7 +46,9 @@
 - [x] versionCode 3 / versionName 1.0.2, `app-release.aab` 재빌드 (12-29 22:36), 바탕화면 `텅장_1.0.2.aab`로 복사
 
 ### 미완료
-- [ ] Play Console 비공개 테스트(Alpha)에 업로드 → 설치·실행 확인 (사용자)
+- [x] Play Console 비공개 테스트(Alpha)에 3 (1.0.2) 업로드·출시 노트 입력·검토 제출 (12-29, 사전 검사 통과 후 자동 전송)
+- [x] 12명 이상 테스터 참여 조건 충족 확인 (12-29, Play Console 대시보드) — 14일 조건은 빨라야 2027-01-12경
+- [ ] 검토 통과 후 스토어에서 1.0.2 설치·실행 확인 (사용자)
 - [ ] 게시 후 `ota.config.json` `latestNativeBuild` 3으로 올릴지 결정
 
 ---
